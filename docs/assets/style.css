@@ -87,7 +87,17 @@ a {
 }
 
 .hero {
-  padding: 5rem 0 3rem;
+  padding: 3rem 0 2rem;
+}
+
+.hero-image {
+  width: 100%;
+  display: block;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  max-height: 420px;
+  object-fit: cover;
 }
 
 .hero-compact {
