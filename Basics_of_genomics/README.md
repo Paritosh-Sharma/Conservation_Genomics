@@ -13,9 +13,9 @@ This repository is designed as a beginner-friendly teaching resource for lab mem
 
 ## Current Module
 
-The first module focuses on Linux basics, which are essential for working with genomics data on servers, clusters, and command-line tools.
+The first module focuses on Linux basics, which are essential for working with genomics data on servers and command-line tools.
 
-## Suggested Module Order
+## Module Order
 
 1. Navigation and files
 2. Viewing and editing files

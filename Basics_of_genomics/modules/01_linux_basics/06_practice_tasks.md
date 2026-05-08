@@ -1,25 +1,24 @@
 # Practice Tasks
 
-These exercises help students understand Linux commands by actually using them.
+These exercises will help you understand Linux commands by actually using them.
 
 ## Practice Setup
 
-Assume the student is working inside a folder called `practice_project`.
+Make a directory called `genomics_project`.
 
-Possible files and folders inside it:
+Make these files and folders inside it:
 
 - `samples.txt`
 - `metadata.tsv`
 - `genes.txt`
 - `annotation.gtf`
 - `pipeline.log`
+- `reads.fastq`
+- `reads.fastq.gz`
 - `sample_ids.txt`
 - `regions.bed`
 - `raw_data/`
 - `results/`
-- `report.txt`
-- `report.txt.gz`
-- `documents/`
 
 ## Task 1
 
@@ -122,7 +121,7 @@ Replace the word `sample` with `control` in a file called `design.txt`.
 
 ## Task 24
 
-Make `run.sh` executable.
+Make `run_pipeline.sh` executable.
 
 ## Task 25
 
@@ -134,11 +133,11 @@ Stop a process with PID `12345`.
 
 ## Task 27
 
-Compress `report.txt`.
+Compress `reads.fastq`.
 
 ## Task 28
 
-Decompress `report.txt.gz`.
+Decompress `reads.fastq.gz`.
 
 ## Task 29
 
@@ -146,8 +145,8 @@ Create a compressed archive called `project_backup.tar.gz` from a folder named `
 
 ## Task 30
 
-Copy `report.txt` to `/home/student/backups/` on the remote server `server.example.com` for the user `student`.
+Copy `sample.fastq.gz` to `/data/project/` on the remote server `bioinfo.server.edu` for the user `student`.
 
 ## Task 31
 
-Download a file from a URL and save it as `notes.txt`.
+Download a file from a URL and save it as `genome.fa.gz`.
