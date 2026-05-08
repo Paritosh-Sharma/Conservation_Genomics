@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lesson 01: Navigation and Files | Basics of Genomics</title>
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a class="brand" href="index.html">Basics of Genomics</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="linux-basics.html">Linux Basics</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero hero-compact">
+        <div class="container">
+          <p class="eyebrow">Lesson 01</p>
+          <h1>Navigation and File Management</h1>
+          <p class="lead">Students start here so they can move confidently through folders and handle everyday files without fear.</p>
+        </div>
+      </section>
+      <section class="section section-soft">
+        <div class="container lesson-layout">
+          <aside class="lesson-sidebar">
+            <h2>Commands</h2>
+            <a href="#pwd">`pwd`</a>
+            <a href="#ls">`ls`</a>
+            <a href="#cd">`cd`</a>
+            <a href="#mkdir">`mkdir`</a>
+            <a href="#touch">`touch`</a>
+            <a href="#cp">`cp`</a>
+            <a href="#mv">`mv`</a>
+            <a href="#rm">`rm`</a>
+            <a href="#find">`find`</a>
+          </aside>
+          <div class="lesson-content">
+            <article class="content-card command-section" id="pwd">
+              <h2>`pwd`</h2>
+              <p>Prints the current working directory.</p>
+              <pre><code class="language-bash">pwd</code></pre>
+              <p class="note">Why it matters: helps students confirm where they are before they edit or delete anything.</p>
+            </article>
+            <article class="content-card command-section" id="ls">
+              <h2>`ls`</h2>
+              <p>Lists files and directories.</p>
+              <pre><code class="language-bash">ls</code></pre>
+              <h3>Important flags</h3>
+              <ul class="clean-list">
+                <li>`ls -l` for long format</li>
+                <li>`ls -a` to show hidden files</li>
+                <li>`ls -h` for readable file sizes</li>
+                <li>`ls -lt` to sort by modification time</li>
+                <li>`ls -lh` for detailed readable output</li>
+              </ul>
+              <pre><code class="language-bash">ls -lh
+ls -la
+ls -lt</code></pre>
+            </article>
+            <article class="content-card command-section" id="cd">
+              <h2>`cd`</h2>
+              <p>Changes directory.</p>
+              <pre><code class="language-bash">cd path/to/directory</code></pre>
+              <ul class="clean-list">
+                <li>`cd ..` goes one level up</li>
+                <li>`cd ~` goes home</li>
+                <li>`cd -` returns to the previous directory</li>
+              </ul>
+            </article>
+            <article class="content-card command-section" id="mkdir">
+              <h2>`mkdir`</h2>
+              <p>Creates directories.</p>
+              <pre><code class="language-bash">mkdir directory_name
+mkdir -p project/raw_data/fastq</code></pre>
+            </article>
+            <article class="content-card command-section" id="touch">
+              <h2>`touch`</h2>
+              <p>Creates an empty file or updates a timestamp.</p>
+              <pre><code class="language-bash">touch notes.txt
+touch sample_list.txt</code></pre>
+            </article>
+            <article class="content-card command-section" id="cp">
+              <h2>`cp`</h2>
+              <p>Copies files or directories.</p>
+              <pre><code class="language-bash">cp source destination</code></pre>
+              <ul class="clean-list">
+                <li>`cp -r` copies directories recursively</li>
+                <li>`cp -i` asks before overwrite</li>
+                <li>`cp -v` shows what is being copied</li>
+              </ul>
+              <pre><code class="language-bash">cp samples.txt backup_samples.txt
+cp -r raw_data backup_raw_data
+cp -iv config.txt config_backup.txt</code></pre>
+            </article>
+            <article class="content-card command-section" id="mv">
+              <h2>`mv`</h2>
+              <p>Moves or renames files and directories.</p>
+              <pre><code class="language-bash">mv source destination
+mv test.txt final_notes.txt
+mv results old_results</code></pre>
+            </article>
+            <article class="content-card command-section" id="rm">
+              <h2>`rm`</h2>
+              <p>Removes files or directories.</p>
+              <pre><code class="language-bash">rm filename</code></pre>
+              <ul class="clean-list">
+                <li>`rm -r` removes directories recursively</li>
+                <li>`rm -f` forces removal</li>
+                <li>`rm -i` asks before deleting</li>
+              </ul>
+              <pre><code class="language-bash">rm temp.txt
+rm -r old_folder
+rm -ri draft_results</code></pre>
+              <p class="warning">Warning: `rm` permanently deletes files in most Linux environments.</p>
+            </article>
+            <article class="content-card command-section" id="find">
+              <h2>`find`</h2>
+              <p>Searches for files and directories by name or type.</p>
+              <pre><code class="language-bash">find path condition
+find . -name "*.fastq"
+find . -name "*.gz"
+find . -type d
+find /data -name "sample1*"</code></pre>
+              <ul class="clean-list">
+                <li>`-name` searches by name</li>
+                <li>`-type f` shows files only</li>
+                <li>`-type d` shows directories only</li>
+              </ul>
+            </article>
+            <nav class="lesson-pagination">
+              <a class="button button-secondary" href="linux-basics.html">Back to module</a>
+              <a class="button button-primary" href="linux-02-viewing-and-editing.html">Next lesson</a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
