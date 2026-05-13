@@ -19,6 +19,7 @@ Make these files and folders inside it:
 - `regions.bed`
 - `raw_data/`
 - `results/`
+- `old_results/`
 
 ## Task 1
 
