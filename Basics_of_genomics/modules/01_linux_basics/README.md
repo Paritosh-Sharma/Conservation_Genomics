@@ -187,7 +187,7 @@ Linux skills help you:
 3. `03_search_and_text_processing.md`
 4. `04_permissions_and_processes.md`
 5. `05_compression_and_transfer.md`
-6. `06_practice_solutions.md`
+6. `06_practice_tasks.md`
 7. `07_practice_solutions.md`
 
 NOTE : Don't shy in using Google/LLMs if you dont understand anything

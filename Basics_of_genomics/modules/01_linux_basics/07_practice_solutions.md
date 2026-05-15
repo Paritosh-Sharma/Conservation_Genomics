@@ -213,3 +213,11 @@ wget -O notes.txt https://example.com/notes.txt
 ```
 
 Replace the example URL with a real one.
+
+## Task 32
+
+```bash
+ls *.txt
+```
+
+Here `*` matches any filename prefix before `.fastq.gz`.

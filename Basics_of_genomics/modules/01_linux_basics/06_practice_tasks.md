@@ -151,3 +151,7 @@ Copy `sample.fastq.gz` to `/data/project/` on the remote server `bioinfo.server.
 ## Task 31
 
 Download a file from a URL and save it as `genome.fa.gz`.
+
+## Task 32
+
+List all files in the current directory that end with `.txt` using a wildcard.

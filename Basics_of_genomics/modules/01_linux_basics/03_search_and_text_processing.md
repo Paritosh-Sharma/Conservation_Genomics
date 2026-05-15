@@ -2,7 +2,39 @@
 
 Searching and filtering text is one of the most important Linux skills in genomics.
 
-## 1. `grep`
+## 1. Wildcards
+
+Wildcards help you match multiple filenames at once from the command line.
+
+They are especially useful in genomics, where many files follow naming patterns such as:
+
+```text
+sample1.fastq
+sample2.fastq
+sample3.fastq.gz
+```
+
+### Common wildcards
+
+- `*` : matches any number of characters
+- `?` : matches exactly one character
+- `[abc]` : matches one character from the given set
+- `[0-9]` : matches one character from a range
+
+### Examples
+
+```bash
+ls *.fastq
+ls sample?.txt
+ls sample[12].fastq.gz
+ls chr[1-5].fa
+```
+
+### Why it matters
+
+Wildcards save time when you want to work with many related files at once, such as copying all FASTQ files, listing all chromosome files, or searching only selected samples.
+
+## 2. `grep`
 
 Searches for a pattern in a file.
 
@@ -33,7 +65,7 @@ grep -n "ERROR" pipeline.log
 
 Useful for finding genes, errors, headers, and sample names.
 
-## 2. `cut`
+## 3. `cut`
 
 Extracts selected columns from a file.
 
@@ -59,7 +91,7 @@ cut -d "," -f 2 metadata.csv
 
 Many genomics files are tab-separated, and `cut` helps inspect specific columns quickly.
 
-## 3. `sort`
+## 4. `sort`
 
 Sorts lines in a file.
 
@@ -83,7 +115,7 @@ sort -n counts.txt
 sort -k 1 metadata.tsv
 ```
 
-## 4. `uniq`
+## 5. `uniq`
 
 Removes repeated adjacent lines.
 
@@ -109,7 +141,7 @@ sort sample_ids.txt | uniq -c
 
 Helpful for checking duplicate sample IDs.
 
-## 5. `awk`
+## 6. `awk`
 
 A powerful tool for selecting and printing columns.
 
@@ -131,7 +163,7 @@ awk '$3 > 100' counts.tsv
 
 Very useful for working with BED, TSV, and count tables.
 
-## 6. `sed`
+## 7. `sed`
 
 Stream editor used to replace or modify text.
 
