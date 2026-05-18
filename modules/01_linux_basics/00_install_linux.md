@@ -1,7 +1,7 @@
 ---
 title: Installing Linux
 parent: Linux Basics
-nav_order: 1
+nav_order: 2
 ---
 
 # Installing MobaXterm for the Genomics Workshop (Windows)

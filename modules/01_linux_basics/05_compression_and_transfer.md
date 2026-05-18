@@ -1,7 +1,7 @@
 ---
 title: Compression and File Transfer
 parent: Linux Basics
-nav_order: 6
+nav_order: 7
 ---
 
 # Compression and File Transfer

@@ -1,7 +1,7 @@
 ---
 title: Variant Calling
 parent: WGS Variant Calling
-nav_order: 9
+nav_order: 10
 ---
 
 # Variant Calling with BCFtools

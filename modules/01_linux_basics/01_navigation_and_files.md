@@ -1,7 +1,7 @@
 ---
 title: Navigation and Files
 parent: Linux Basics
-nav_order: 2
+nav_order: 3
 ---
 
 # Navigation and File Management

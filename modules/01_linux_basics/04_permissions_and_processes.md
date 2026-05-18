@@ -1,7 +1,7 @@
 ---
 title: Permissions and Processes
 parent: Linux Basics
-nav_order: 5
+nav_order: 6
 ---
 
 # Permissions and Processes

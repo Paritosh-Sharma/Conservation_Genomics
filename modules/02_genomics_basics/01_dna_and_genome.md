@@ -1,7 +1,7 @@
 ---
 title: DNA and Genome
 parent: Genomics Basics
-nav_order: 1
+nav_order: 2
 ---
 
 # DNA and Genomes

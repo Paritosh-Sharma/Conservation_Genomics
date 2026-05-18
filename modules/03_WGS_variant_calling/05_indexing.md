@@ -1,7 +1,7 @@
 ---
 title: Indexing
 parent: WGS Variant Calling
-nav_order: 5
+nav_order: 6
 ---
 
 # Reference Genome Preparation

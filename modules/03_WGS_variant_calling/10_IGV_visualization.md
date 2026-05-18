@@ -1,7 +1,7 @@
 ---
 title: IGV Visualization
 parent: WGS Variant Calling
-nav_order: 10
+nav_order: 11
 ---
 
 # Visualizing Variants in IGV (Online Version)

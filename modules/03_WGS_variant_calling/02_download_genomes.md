@@ -1,7 +1,7 @@
 ---
 title: Download Genomes
 parent: WGS Variant Calling
-nav_order: 2
+nav_order: 3
 ---
 
 # Downloading a Real WGS Dataset

@@ -1,7 +1,7 @@
 ---
 title: Alignment
 parent: WGS Variant Calling
-nav_order: 6
+nav_order: 7
 ---
 
 # Read Alignment with BWA

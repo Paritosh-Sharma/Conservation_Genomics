@@ -1,7 +1,7 @@
 ---
 title: FASTQ Files
 parent: WGS Variant Calling
-nav_order: 3
+nav_order: 4
 ---
 
 # Understanding FASTQ Files

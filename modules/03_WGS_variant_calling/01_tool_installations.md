@@ -1,7 +1,7 @@
 ---
 title: Tool Installations
 parent: WGS Variant Calling
-nav_order: 1
+nav_order: 2
 ---
 
 # Conda and Environment Setup

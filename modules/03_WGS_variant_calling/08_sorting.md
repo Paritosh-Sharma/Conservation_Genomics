@@ -1,7 +1,7 @@
 ---
 title: Sorting and Indexing BAM
 parent: WGS Variant Calling
-nav_order: 8
+nav_order: 9
 ---
 
 # Sorting and Indexing BAM Files

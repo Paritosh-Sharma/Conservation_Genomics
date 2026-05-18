@@ -1,7 +1,7 @@
 ---
 title: Variants and SNPs
 parent: Genomics Basics
-nav_order: 5
+nav_order: 6
 ---
 
 # Variant and SNP Basics
