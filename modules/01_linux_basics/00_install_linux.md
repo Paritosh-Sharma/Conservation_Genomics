@@ -1,3 +1,9 @@
+---
+title: Installing Linux or WSL
+parent: Linux Basics
+nav_order: 1
+---
+
 # Installing MobaXterm for the Genomics Workshop (Windows)
 
 ## Why Are We Using MobaXterm?

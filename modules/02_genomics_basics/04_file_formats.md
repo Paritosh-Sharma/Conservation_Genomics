@@ -1,3 +1,9 @@
+---
+title: File Formats
+parent: Genomics Basics
+nav_order: 4
+---
+
 # File Formats in Genomics
 
 ## Why File Formats Matter

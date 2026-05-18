@@ -1,3 +1,9 @@
+---
+title: Search and Text Processing
+parent: Linux Basics
+nav_order: 4
+---
+
 # Searching and Text Processing
 
 Searching and filtering text is one of the most important Linux skills in genomics.

@@ -1,3 +1,9 @@
+---
+title: Viewing and Editing
+parent: Linux Basics
+nav_order: 3
+---
+
 # Viewing and Editing Files
 
 These commands help students inspect and edit text files, which is a major part of genomics work.

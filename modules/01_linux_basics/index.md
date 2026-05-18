@@ -1,6 +1,7 @@
 ---
 title: Linux Basics
 nav_order: 2
+has_children: true
 ---
 
 # Linux Basics
@@ -19,4 +20,3 @@ This module introduces the most useful Linux concepts and commands for beginners
 8. [Practice Solutions](07_practice_solutions.md)
 
 ![Linux basics module overview](images/linux-basics-overview.png)
-

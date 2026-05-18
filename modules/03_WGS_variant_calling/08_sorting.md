@@ -1,3 +1,9 @@
+---
+title: Sorting and Indexing BAM
+parent: WGS Variant Calling
+nav_order: 8
+---
+
 # Sorting and Indexing BAM Files
 
 ## Why Are We Not Ready for Variant Calling Yet?
@@ -499,4 +505,3 @@ and generate our:
 This is the most exciting step of the workflow.
 
 ---
-

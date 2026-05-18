@@ -1,3 +1,9 @@
+---
+title: Tool Installations
+parent: WGS Variant Calling
+nav_order: 1
+---
+
 # Conda and Environment Setup
 
 ## Why Do We Need This Step?
@@ -522,4 +528,3 @@ This same dataset will later be reused in the **Population Genomics module**.
 ---
 
 You are now ready to run your first real genomics pipeline.
-

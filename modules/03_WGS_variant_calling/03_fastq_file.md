@@ -1,3 +1,9 @@
+---
+title: FASTQ Files
+parent: WGS Variant Calling
+nav_order: 3
+---
+
 # Understanding FASTQ Files
 
 ## Before Analysis, Understand Your Data
@@ -567,4 +573,3 @@ We will:
 - identify low-quality regions
 - detect sequencing problems
 ---
-

@@ -1,6 +1,7 @@
 ---
 title: WGS Variant Calling
 nav_order: 4
+has_children: true
 ---
 
 # Whole Genome Sequencing Variant Calling

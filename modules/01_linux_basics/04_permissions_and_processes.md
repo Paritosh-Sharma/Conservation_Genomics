@@ -1,3 +1,9 @@
+---
+title: Permissions and Processes
+parent: Linux Basics
+nav_order: 5
+---
+
 # Permissions and Processes
 
 These commands help students understand file access and running jobs on Linux systems.

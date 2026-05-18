@@ -1,3 +1,9 @@
+---
+title: Practice Solutions
+parent: Linux Basics
+nav_order: 8
+---
+
 # Practice Solutions
 
 These are sample answers for the Linux practice tasks.

@@ -1,3 +1,9 @@
+---
+title: Navigation and Files
+parent: Linux Basics
+nav_order: 2
+---
+
 # Navigation and File Management
 
 This file covers the Linux commands students should learn first.

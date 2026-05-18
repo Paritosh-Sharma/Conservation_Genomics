@@ -1,3 +1,9 @@
+---
+title: DNA and Genome
+parent: Genomics Basics
+nav_order: 1
+---
+
 # DNA and Genomes
 
 ## The Molecule That Stores Life

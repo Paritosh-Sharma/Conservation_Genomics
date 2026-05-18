@@ -1,3 +1,9 @@
+---
+title: Quality Check
+parent: WGS Variant Calling
+nav_order: 4
+---
+
 # Quality Control of Sequencing Reads (FastQC)
 
 ## Why Quality Control Matters

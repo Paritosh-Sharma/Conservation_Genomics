@@ -1,3 +1,9 @@
+---
+title: VCF Inspection
+parent: WGS Variant Calling
+nav_order: 11
+---
+
 # Understanding VCF Files
 
 ## We Have Variants — But What Do They Mean?

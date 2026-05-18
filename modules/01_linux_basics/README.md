@@ -1,6 +1,7 @@
 ---
 title: Linux Basics
 nav_order: 2
+nav_exclude: true
 ---
 
 # Linux Basics

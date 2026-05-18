@@ -1,3 +1,9 @@
+---
+title: Alignment
+parent: WGS Variant Calling
+nav_order: 6
+---
+
 # Read Alignment with BWA
 
 ## From Raw Reads to Genomic Positions
@@ -641,4 +647,3 @@ After alignment:
 ```text
 genomic coordinates
 ```
-

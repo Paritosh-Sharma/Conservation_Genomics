@@ -1,3 +1,9 @@
+---
+title: Download Genomes
+parent: WGS Variant Calling
+nav_order: 2
+---
+
 # Downloading a Real WGS Dataset
 
 ## Why Are We Using *E. coli*?

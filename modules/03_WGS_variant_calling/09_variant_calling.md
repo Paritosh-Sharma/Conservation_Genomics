@@ -1,3 +1,9 @@
+---
+title: Variant Calling
+parent: WGS Variant Calling
+nav_order: 9
+---
+
 # Variant Calling with BCFtools
 
 ## The Moment We Have Been Working Toward

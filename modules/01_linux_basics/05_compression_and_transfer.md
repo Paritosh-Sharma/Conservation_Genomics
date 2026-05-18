@@ -1,3 +1,9 @@
+---
+title: Compression and File Transfer
+parent: Linux Basics
+nav_order: 6
+---
+
 # Compression and File Transfer
 
 Genomics files are often very large, so students should know the basics of compression and transfer.

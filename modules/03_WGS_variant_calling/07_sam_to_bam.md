@@ -1,3 +1,9 @@
+---
+title: SAM to BAM
+parent: WGS Variant Calling
+nav_order: 7
+---
+
 # Converting SAM to BAM
 
 ## Why Convert SAM Files?

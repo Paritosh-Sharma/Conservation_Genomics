@@ -1,6 +1,7 @@
 ---
 title: WGS Variant Calling
 nav_order: 4
+nav_exclude: true
 ---
 
 # Whole Genome Sequencing (WGS) Variant Calling Workshop

@@ -1,3 +1,9 @@
+---
+title: Population Genomics Basics
+parent: Genomics Basics
+nav_order: 6
+---
+
 # Introduction to Population Genomics
 
 ## From Individual Genomes to Populations
@@ -517,5 +523,4 @@ It connects:
 5. Why are SNPs useful in population genomics?
 
 ---
-
 

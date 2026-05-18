@@ -1,3 +1,9 @@
+---
+title: IGV Visualization
+parent: WGS Variant Calling
+nav_order: 10
+---
+
 # Visualizing Variants in IGV (Online Version)
 
 ## Why Visualize Variants?

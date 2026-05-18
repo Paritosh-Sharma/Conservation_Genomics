@@ -1,3 +1,9 @@
+---
+title: Variants and SNPs
+parent: Genomics Basics
+nav_order: 5
+---
+
 # Variant and SNP Basics
 
 ## Why Genetic Variation Matters

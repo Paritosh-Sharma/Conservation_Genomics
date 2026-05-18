@@ -1,3 +1,9 @@
+---
+title: Practice Tasks
+parent: Linux Basics
+nav_order: 7
+---
+
 # Practice Tasks
 
 These exercises will help you understand Linux commands by actually using them.

@@ -1,3 +1,9 @@
+---
+title: Genomic Workflow
+parent: Genomics Basics
+nav_order: 3
+---
+
 # Genomics Workflow
 
 ## From Biological Sample to Biological Insight
@@ -522,5 +528,4 @@ This is very close to real genomics workflows.
 - [Bioinformatics Pipeline Basics](https://www.youtube.com/watch?v=5lf6V3t6M0M&utm_source=chatgpt.com)
 
 ---
-
 

@@ -1,3 +1,9 @@
+---
+title: Sequencing Technologies
+parent: Genomics Basics
+nav_order: 2
+---
+
 # Sequencing Technologies
 
 ## Reading the Language of DNA
@@ -508,4 +514,3 @@ to
 - genome-scale science
 
 Modern genomics, bioinformatics, and computational biology all exist because DNA sequencing became fast, scalable, and accessible.
-

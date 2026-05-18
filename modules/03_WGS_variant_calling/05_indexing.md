@@ -1,3 +1,9 @@
+---
+title: Indexing
+parent: WGS Variant Calling
+nav_order: 5
+---
+
 # Reference Genome Preparation
 
 ## Before Alignment, We Need a Reference Genome
