@@ -1,4 +1,5 @@
 # Learn Genomics
+![alt text](<Pasted image.png>)
 
 This repository is a beginner-friendly learning resource for students, lab members, and researchers who want to build practical skills in genomics and bioinformatics.
 
@@ -19,10 +20,10 @@ This module covers:
 - practice tasks and solutions
 
 Module folder:
-- [modules/01_linux_basics](/home/asus/Learn_genomics/modules/01_linux_basics)
+- [modules/01_linux_basics](modules/01_linux_basics/)
 
 Main entry file:
-- [modules/01_linux_basics/README.md](/home/asus/Learn_genomics/modules/01_linux_basics/README.md)
+- [modules/01_linux_basics/README.md](modules/01_linux_basics/README.md)
 
 ### 2. Genomics Basics
 
@@ -37,10 +38,10 @@ This module covers:
 - basic population genomics concepts
 
 Module folder:
-- [modules/02_genomics_basics](/home/asus/Learn_genomics/modules/02_genomics_basics)
+- [modules/02_genomics_basics](modules/02_genomics_basics/)
 
 Main entry file:
-- [modules/02_genomics_basics/README.md](/home/asus/Learn_genomics/modules/02_genomics_basics/README.md)
+- [modules/02_genomics_basics/README.md](modules/02_genomics_basics/README.md)
 
 ### 3. WGS Variant Calling
 
@@ -60,20 +61,20 @@ This module covers:
 - IGV visualization
 
 Module folder:
-- [modules/03_WGS_variant_calling](/home/asus/Learn_genomics/modules/03_WGS_variant_calling)
+- [modules/03_WGS_variant_calling](modules/03_WGS_variant_calling/)
 
 Main entry file:
-- [modules/03_WGS_variant_calling/README.md](/home/asus/Learn_genomics/modules/03_WGS_variant_calling/README.md)
+- [modules/03_WGS_variant_calling/README.md](modules/03_WGS_variant_calling/README.md)
 
 ### 4. Population Genomics
 
 Folder present and reserved for the next module:
-- [modules/04_population_genomics](/home/asus/Learn_genomics/modules/04_population_genomics)
+- [modules/04_population_genomics](modules/04_population_genomics/)
 
 ### 5. Clinical Genomics
 
 Folder present and reserved for a future module:
-- [modules/05_clinical_genomics](/home/asus/Learn_genomics/modules/05_clinical_genomics)
+- [modules/05_clinical_genomics](modules/05_clinical_genomics/)
 
 ## Repository Structure
 
