@@ -8,6 +8,8 @@ has_children: true
 
 This module walks through a practical WGS analysis workflow from raw reads to variant inspection.
 
+[Why this module matters](about.md)
+
 ## Lessons
 
 1. [Tool Installations](01_tool_installations.md)

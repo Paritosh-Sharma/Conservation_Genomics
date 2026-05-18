@@ -8,6 +8,8 @@ has_children: true
 
 This module introduces the most useful Linux concepts and commands for beginners in genomics.
 
+[Why this module matters](about.md)
+
 ## Lessons
 
 1. [Installing Linux or WSL](00_install_linux.md)

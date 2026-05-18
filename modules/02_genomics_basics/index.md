@@ -8,6 +8,8 @@ has_children: true
 
 This module introduces the biological and conceptual foundation needed before moving into hands-on analysis.
 
+[Why this module matters](about.md)
+
 ## Lessons
 
 1. [DNA and Genome](01_dna_and_genome.md)
