@@ -1,5 +1,5 @@
 ---
-title: Installing Linux or WSL
+title: Installing Linux
 parent: Linux Basics
 nav_order: 1
 ---
