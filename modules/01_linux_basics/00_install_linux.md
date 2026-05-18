@@ -40,7 +40,7 @@ For this workshop:
 
 Go to:
 
-[text](https://mobaxterm.mobatek.net/download-home-edition.html)
+[Mobaxterm](https://mobaxterm.mobatek.net/download-home-edition.html)
 
 Download:
 
