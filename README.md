@@ -1,5 +1,5 @@
 # Learn Genomics
-        ![alt text](<Pasted image (2).png>)
+![alt text](<Pasted image (2).png>)
 
 This repository is a beginner-friendly learning resource for students, lab members, and researchers who want to build practical skills in genomics and bioinformatics.
 
