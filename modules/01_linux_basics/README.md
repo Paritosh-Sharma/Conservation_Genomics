@@ -1,3 +1,8 @@
+---
+title: Linux Basics
+nav_order: 2
+---
+
 # Linux Basics
 
 This module introduces the most useful Linux commands for beginners in genomics.

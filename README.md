@@ -1,3 +1,8 @@
+---
+title: Home
+nav_order: 1
+---
+
 # Learn Genomics
 ![Repository overview](assets/images/repo-overview.png)
 

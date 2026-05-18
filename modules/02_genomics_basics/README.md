@@ -1,3 +1,8 @@
+---
+title: Genomics Basics
+nav_order: 3
+---
+
 # Welcome to Genomics
 
 Biology has entered the era of big data.

@@ -1,3 +1,8 @@
+---
+title: WGS Variant Calling
+nav_order: 4
+---
+
 # Whole Genome Sequencing (WGS) Variant Calling Workshop
 
 ## Welcome to Your First Real Genomics Pipeline
