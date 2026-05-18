@@ -80,6 +80,8 @@ That is why most genomics labs, HPC clusters, and sequencing centers use Linux.
 
 Unlike graphical systems where you click buttons, Linux allows you to talk directly to the computer using commands.
 
+![alt text](<../../Pasted image (3).png>)
+
 Example:
 
 ```bash

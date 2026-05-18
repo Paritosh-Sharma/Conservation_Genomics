@@ -296,6 +296,8 @@ called a:
 
 You will see three main sections.
 
+![alt text](<../../Pasted image (4).png>)
+
 ---
 
 ## 1. Coverage Track
