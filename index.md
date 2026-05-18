@@ -67,3 +67,7 @@ This module covers:
 - RNA-seq and Transcriptomics
 - Metagenomics
 
+<div style="display: flex; justify-content: center; align-items: center; gap: 2rem; margin-top: 3rem; flex-wrap: wrap;">
+  <img src="assets/images/ACE.png" alt="ACE logo" style="max-height: 72px;" />
+  <img src="assets/images/ccmb.png" alt="CCMB logo" style="max-height: 72px;" />
+</div>
