@@ -25,4 +25,3 @@ This module walks through a practical WGS analysis workflow from raw reads to va
 11. [VCF Inspection](11_vcf_inspection.md)
 12. [Complete Pipeline Script](12_complete_pipeline.sh)
 
-![IGV visualization example](images/igv-visualization.png)

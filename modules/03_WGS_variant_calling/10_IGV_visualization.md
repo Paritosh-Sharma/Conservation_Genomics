@@ -108,7 +108,7 @@ This helps us understand:
 
 We will use:
 
-[IGV Web App](https://igv.org/app/?utm_source=chatgpt.com)
+[IGV Web App](https://igv.org/app/)
 
 Open it in your browser.
 
@@ -552,10 +552,6 @@ Including:
 - REF vs ALT alleles
 - SNP representation
 - filtering basics
-
-This VCF will become the foundation for:
-
-# Population Genomics Module
 
 ---
 

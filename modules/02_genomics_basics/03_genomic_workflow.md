@@ -509,22 +509,3 @@ PLINK Population Analysis
 This is very close to real genomics workflows.
 
 ---
-
-# Recommended YouTube Videos
-
-## Complete NGS Workflow
-- [NGS Workflow Explained](https://www.youtube.com/watch?v=0ATGCnTAKtE&utm_source=chatgpt.com)
-
-## FASTQ, BAM and VCF Explained
-- [Understanding Genomics File Formats](https://www.youtube.com/watch?v=K9qJFoSxP7Y&utm_source=chatgpt.com)
-
-## Read Alignment Basics
-- [Sequence Alignment Explained](https://www.youtube.com/watch?v=8R-CVV3nTtY&utm_source=chatgpt.com)
-
-## Variant Calling Basics
-- [Variant Calling Explained](https://www.youtube.com/watch?v=6jXf8mT5z3Q&utm_source=chatgpt.com)
-
-## Introduction to Bioinformatics Pipelines
-- [Bioinformatics Pipeline Basics](https://www.youtube.com/watch?v=5lf6V3t6M0M&utm_source=chatgpt.com)
-
----

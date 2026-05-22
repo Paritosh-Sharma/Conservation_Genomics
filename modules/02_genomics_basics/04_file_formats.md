@@ -528,19 +528,10 @@ This is very close to real genomics workflows.
 # Recommended YouTube Videos
 
 ## FASTQ Explained
-- [FASTQ File Format Explained](https://www.youtube.com/watch?v=2Tz7fWevJ6s&utm_source=chatgpt.com)
-
-## SAM and BAM Files
-- [Understanding SAM/BAM Files](https://www.youtube.com/watch?v=6qIzP9jB0yQ&utm_source=chatgpt.com)
+- [FASTQ File Format Explained](https://youtu.be/y4KqVfCdLo0?si=meJJ3_qLacMWKXv5)
 
 ## VCF Files Explained
-- [VCF File Format Basics](https://www.youtube.com/watch?v=8m6hHRlKwxY&utm_source=chatgpt.com)
-
-## Bioinformatics File Formats
-- [Common Bioinformatics File Formats](https://www.youtube.com/watch?v=QkM5g5f0s1A&utm_source=chatgpt.com)
-
-## Linux Commands for Bioinformatics
-- [Linux Commands for Bioinformatics Beginners](https://www.youtube.com/watch?v=oxuRxtrO2Ag&utm_source=chatgpt.com)
+- [VCF File Format Basics](https://youtu.be/FFiBcLk-avQ?si=0NLCTY9jUQLIGQ5Y)
 
 ---
 

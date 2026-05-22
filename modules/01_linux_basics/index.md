@@ -21,4 +21,3 @@ This module introduces the most useful Linux concepts and commands for beginners
 7. [Practice Tasks](06_practice_tasks.md)
 8. [Practice Solutions](07_practice_solutions.md)
 
-![Linux basics module overview](images/linux-basics-overview.png)

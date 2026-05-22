@@ -636,9 +636,6 @@ In the next section, we will learn:
 - allele representation
 - filtering basics
 
-This VCF will become the foundation for our next module:
-
-# Population Genomics
 
 ---
 

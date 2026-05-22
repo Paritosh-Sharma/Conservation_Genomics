@@ -488,29 +488,17 @@ Sequencing technology and computational biology evolved together.
 # Recommended YouTube Videos
 
 ## Sanger Sequencing
-- [Sanger Sequencing Explained](https://www.youtube.com/watch?v=ev2j8djx_zY&utm_source=chatgpt.com)
+- [Sanger Sequencing Explained] (https://youtu.be/X9566yI2cBo?si=J7d4wea5eKHcpDLZ)
 
 ## Illumina Sequencing
-- [Illumina Sequencing Animation](https://www.youtube.com/watch?v=fCd6B5HRaZ8&utm_source=chatgpt.com)
+- [Illumina Sequencing Animation](https://youtu.be/WKAUtJQ69n8?si=ToH2zVKi_am_q2ht)
 
 ## Oxford Nanopore Sequencing
-- [Nanopore Sequencing Explained](https://www.youtube.com/watch?v=RcP85JHLmnI&utm_source=chatgpt.com)
+- [Nanopore Sequencing Explained](https://youtu.be/FYEWrUVJ2as?si=qB6VR8yEs4B3vvw-)
 
-## Next Generation Sequencing (NGS)
-- [Next Generation Sequencing Basics](https://www.youtube.com/watch?v=mI0Fo9kaWqo&utm_source=chatgpt.com)
 
 ## PacBio Sequencing
-- [PacBio SMRT Sequencing Overview](https://www.youtube.com/watch?v=v8p4ph2MAvI&utm_source=chatgpt.com)
+- [PacBio SMRT Sequencing Overview](https://youtu.be/7yYPHatccgw?si=o00B1Pf1j8swm1r9)
 
 ---
 
-# Final Thought
-
-Sequencing technologies allowed scientists to directly read the code of life.
-
-They transformed biology from:
-- small-scale experiments
-to
-- genome-scale science
-
-Modern genomics, bioinformatics, and computational biology all exist because DNA sequencing became fast, scalable, and accessible.

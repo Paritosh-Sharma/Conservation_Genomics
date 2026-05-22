@@ -494,19 +494,16 @@ It connects:
 # Recommended YouTube Videos
 
 ## Population Genomics Basics
-- [Introduction to Population Genomics](https://www.youtube.com/watch?v=Mehz7tCxjSE&utm_source=chatgpt.com)
-
-## PCA Explained
-- [Principal Component Analysis Explained](https://www.youtube.com/watch?v=FgakZw6K1QQ&utm_source=chatgpt.com)
+- [Introduction to Population Genomics](https://youtu.be/WhFKPaRnTdQ?si=l6mgX1YoTu6WPdmu)
 
 ## ADMIXTURE Analysis
-- [ADMIXTURE Analysis Basics](https://www.youtube.com/watch?v=8m6hHRlKwxY&utm_source=chatgpt.com)
+- [ADMIXTURE Analysis Basics](https://youtu.be/Lg2gNbf2PPc?si=gOTXJz-889YIjjMX)
 
 ## Genetic Drift and Gene Flow
-- [Population Genetics Concepts Explained](https://www.youtube.com/watch?v=WhFKPaRN3vU&utm_source=chatgpt.com)
+- [Population Genetics Concepts Explained](https://youtu.be/SRWXEMlI0_U?si=PT98Y1vBRcGzu8t2)
 
 ## Conservation Genetics
-- [Conservation Genetics Explained](https://www.youtube.com/watch?v=5NdMnlt2keE&utm_source=chatgpt.com)
+- [Conservation Genetics Explained](https://youtu.be/yuavInlQwBE?si=ilB_vs58yvv5P-kE)
 
 ---
 

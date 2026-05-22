@@ -405,11 +405,6 @@ A allele = 70%
 G allele = 30%
 ```
 
-Very important in:
-- population genetics
-- evolution
-- medical studies
-
 ---
 
 # Minor Allele Frequency (MAF)
@@ -548,24 +543,6 @@ This information helps guide conservation decisions.
 
 ---
 
-# Recommended YouTube Videos
-
-## SNPs and Genetic Variation
-- [SNPs Explained Simply](https://www.youtube.com/watch?v=UV8LQ8KkH6Q&utm_source=chatgpt.com)
-
-## Variant Calling Basics
-- [Variant Calling Explained](https://www.youtube.com/watch?v=6jXf8mT5z3Q&utm_source=chatgpt.com)
-
-## VCF File Explained
-- [VCF File Format Tutorial](https://www.youtube.com/watch?v=8m6hHRlKwxY&utm_source=chatgpt.com)
-
-## Population Genetics Basics
-- [Population Genetics Introduction](https://www.youtube.com/watch?v=Mehz7tCxjSE&utm_source=chatgpt.com)
-
-## SNP Arrays and Genotyping
-- [SNP Genotyping Explained](https://www.youtube.com/watch?v=74b2sF2R9vU&utm_source=chatgpt.com)
-
----
 
 # Practice Questions
 
@@ -580,15 +557,3 @@ This information helps guide conservation decisions.
 5. Why is variant filtering important?
 
 ---
-
-Genetic variation is the foundation of genomics.
-
-By studying variants and SNPs, scientists can explore:
-- evolution
-- disease
-- ancestry
-- biodiversity
-- conservation
-- adaptation
-
-Modern genomics is essentially the study of biological variation at genome scale.
