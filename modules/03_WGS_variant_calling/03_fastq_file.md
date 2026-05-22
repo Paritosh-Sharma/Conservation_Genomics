@@ -10,9 +10,9 @@ nav_order: 4
 
 We now have:
 
-✅ sequencing reads  
-✅ multiple samples  
-✅ a reference genome
+☑ sequencing reads  
+☑ multiple samples  
+☑ a reference genome
 
 But before running any bioinformatics tool, a good researcher first asks:
 

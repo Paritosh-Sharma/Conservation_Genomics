@@ -20,12 +20,12 @@ Because it is ideal for learning genomics.
 
 Advantages:
 
-✅ Small genome (~4.6 Mb)  
-✅ Fast runtime on laptops  
-✅ Real WGS sequencing data  
-✅ Multiple samples for later population genomics  
-✅ Fast alignment and variant calling  
-✅ Minimal storage requirements
+ ☑ Small genome (~4.6 Mb)  
+ ☑ Fast runtime on laptops  
+ ☑ Real WGS sequencing data  
+ ☑ Multiple samples for later population genomics  
+ ☑ Fast alignment and variant calling  
+ ☑ Minimal storage requirements
 
 Most importantly:
 
@@ -439,9 +439,9 @@ Expected:
 
 Now that we have:
 
-✅ sequencing reads  
-✅ multiple samples  
-✅ a reference genome
+☑ sequencing reads  
+☑ multiple samples  
+☑ a reference genome
 
 we are ready to understand:
 

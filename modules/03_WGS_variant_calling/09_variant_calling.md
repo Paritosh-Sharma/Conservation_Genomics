@@ -10,10 +10,10 @@ nav_order: 10
 
 We now have:
 
-✅ sequencing reads  
-✅ aligned BAM files  
-✅ sorted and indexed data  
-✅ prepared reference genome
+☑ sequencing reads  
+☑ aligned BAM files  
+☑ sorted and indexed data  
+☑ prepared reference genome
 
 Now we can finally ask:
 
@@ -121,10 +121,10 @@ BCFtools is one of the most widely used tools for:
 
 Why?
 
-✅ lightweight  
-✅ fast  
-✅ easy for beginners  
-✅ widely used
+☑ lightweight  
+☑ fast  
+☑ easy for beginners  
+☑ widely used
 
 ---
 

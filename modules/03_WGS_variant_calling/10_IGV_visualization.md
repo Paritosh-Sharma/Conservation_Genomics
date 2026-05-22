@@ -539,8 +539,8 @@ IGV acts as:
 
 We now have:
 
-✅ generated variants  
-✅ visually inspected them
+☑ generated variants  
+☑ visually inspected them
 
 Next we will learn:
 

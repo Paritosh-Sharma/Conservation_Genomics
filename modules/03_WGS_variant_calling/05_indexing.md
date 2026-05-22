@@ -10,9 +10,9 @@ nav_order: 6
 
 We now have:
 
-✅ sequencing reads (FASTQ)  
-✅ quality-checked data  
-✅ multiple samples
+☑ sequencing reads (FASTQ)  
+☑ quality-checked data  
+☑ multiple samples
 
 But we still cannot identify variants.
 

@@ -10,9 +10,9 @@ nav_order: 7
 
 We now have:
 
-✅ sequencing reads (FASTQ)  
-✅ quality-checked data  
-✅ indexed reference genome
+☑ sequencing reads (FASTQ)  
+☑ quality-checked data  
+☑ indexed reference genome
 
 The next question is:
 
@@ -113,10 +113,10 @@ especially for:
 
 Advantages:
 
-✅ fast  
-✅ accurate  
-✅ widely used in research  
-✅ standard for Illumina reads
+☑ fast  
+☑ accurate  
+☑ widely used in research  
+☑ standard for Illumina reads
 
 For paired-end WGS data:
 
@@ -465,9 +465,9 @@ compressed binary version of SAM
 
 Advantages:
 
-✅ smaller  
-✅ faster  
-✅ efficient
+☑ smaller  
+☑ faster  
+☑ efficient
 
 This is what researchers usually use.
 

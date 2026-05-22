@@ -10,8 +10,8 @@ nav_order: 9
 
 We now have:
 
-✅ aligned reads  
-✅ BAM files
+☑ aligned reads  
+☑ BAM files
 
 But there is still one problem.
 
@@ -84,10 +84,10 @@ Ordered by genomic location.
 
 Sorting helps:
 
-✅ faster searching  
-✅ variant calling  
-✅ genome visualization  
-✅ efficient processing
+☑ faster searching  
+☑ variant calling  
+☑ genome visualization  
+☑ efficient processing
 
 Most downstream genomics tools require:
 
@@ -483,8 +483,8 @@ done
 
 Now we finally have:
 
-✅ sorted BAM files  
-✅ indexed BAM files
+☑ sorted BAM files  
+☑ indexed BAM files
 
 We are ready for:
 

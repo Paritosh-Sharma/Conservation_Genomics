@@ -61,10 +61,10 @@ Think of BAM as:
 
 Advantages:
 
-✅ smaller size  
-✅ faster processing  
-✅ efficient storage  
-✅ compatible with downstream tools
+☑ smaller size  
+☑ faster processing  
+☑ efficient storage  
+☑ compatible with downstream tools
 
 Most genomics analyses work with:
 

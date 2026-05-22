@@ -456,10 +456,10 @@ all samples together
 
 After QC you should know:
 
-✅ sequencing worked  
-✅ read quality is acceptable  
-✅ no major contamination  
-✅ data is ready for alignment
+☑ sequencing worked  
+☑ read quality is acceptable  
+☑ no major contamination  
+☑ data is ready for alignment
 
 ---
 
@@ -560,7 +560,7 @@ This will be our next step.
 ---
 
 ## Youtube Resource
-https://youtu.be/lUk5Ju3vCDM?si=YR68Pxp2tlt5WURv
+(https://youtu.be/lUk5Ju3vCDM?si=YR68Pxp2tlt5WURv)
 
 
 FastQC helps us answer:
