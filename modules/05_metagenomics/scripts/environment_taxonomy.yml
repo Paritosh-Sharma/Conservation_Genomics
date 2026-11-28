@@ -1,0 +1,23 @@
+# Environment 1 of 2 for the Metagenomics module:
+# data simulation, read QC, taxonomic profiling, diversity and all R plots.
+#
+# Create it with:   conda env create -f scripts/environment_taxonomy.yml
+# Activate it with: conda activate meta_taxonomy
+name: meta_taxonomy
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - ncbi-datasets-cli   # download reference genomes
+  - insilicoseq         # simulate Illumina reads
+  - fastp               # read quality control
+  - multiqc             # combine QC reports
+  - seqkit              # FASTA/FASTQ statistics
+  - kraken2             # taxonomic classification
+  - bracken             # abundance re-estimation
+  - krakentools         # kreport2krona.py
+  - krona               # interactive taxonomy charts
+  - r-base
+  - r-ggplot2
+  - r-vegan             # diversity statistics

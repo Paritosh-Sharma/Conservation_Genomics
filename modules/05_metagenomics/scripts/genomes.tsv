@@ -1,0 +1,11 @@
+short	accession	species	taxid	in_database
+Btheta	GCF_000011065.1	Bacteroides thetaiotaomicron	818	yes
+Bfrag	GCF_000025985.1	Bacteroides fragilis	817	yes
+Blong	GCF_000007525.1	Bifidobacterium longum	216816	yes
+Akk	GCF_000020225.1	Akkermansia muciniphila	239935	no
+Lplan	GCF_000203855.3	Lactiplantibacillus plantarum	1590	yes
+Ecoli	GCF_000005845.2	Escherichia coli	562	yes
+Saur	GCF_000013425.1	Staphylococcus aureus	1280	yes
+Efaec	GCF_000007785.1	Enterococcus faecalis	1351	yes
+Kpneu	GCF_000240185.1	Klebsiella pneumoniae	573	yes
+Cdiff	GCF_000009205.2	Clostridioides difficile	1496	yes

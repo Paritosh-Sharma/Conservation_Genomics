@@ -1,0 +1,16 @@
+# Environment for the "Diet from Dung" case study (DNA metabarcoding)
+# Create it with:   conda env create -f scripts/environment_diet.yml
+# Activate it with: conda activate meta_diet
+name: meta_diet
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - cutadapt                # primer removal and demultiplexing
+  - vsearch                 # taxonomy assignment by global alignment
+  - blast                   # optional: BLAST against GenBank
+  - r-base
+  - bioconductor-dada2      # ASVs
+  - bioconductor-decontam   # contaminant removal using blanks
+  - r-vegan                 # diversity and PERMANOVA
+  - r-ggplot2

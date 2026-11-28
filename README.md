@@ -74,13 +74,48 @@ Main entry file:
 
 ### 4. Population Genomics
 
-Folder present and reserved for the next module:
+Hands-on analysis of a multi-population, diploid VCF, using a simulated blackbuck dataset generated with msprime.
+
+This module covers:
+- generating a reproducible example dataset
+- quality checks and variant filtering
+- PLINK format and LD pruning
+- PCA and ADMIXTURE
+- nucleotide diversity, heterozygosity and FST
+- inbreeding and runs of homozygosity
+- genetic distances and trees
+- biological interpretation
+
+Module folder:
 - [modules/04_population_genomics](modules/04_population_genomics/)
 
-### 5. Clinical Genomics
+Main entry file:
+- [modules/04_population_genomics/index.md](modules/04_population_genomics/index.md)
 
-Folder present and reserved for a future module:
-- [modules/05_clinical_genomics](modules/05_clinical_genomics/)
+### 5. Metagenomics
+
+Shotgun metagenomics of a mock gut community: 6 samples (healthy vs antibiotic-treated) simulated from 10 real bacterial genomes.
+
+This module covers:
+- building a mock community and simulating reads
+- read quality control
+- taxonomic profiling with Kraken2, Bracken and Krona
+- alpha and beta diversity
+- metagenome assembly and binning (MAGs)
+- functional annotation with Prokka
+- antibiotic resistance genes with ABRicate
+- biological interpretation
+- case study: diet of a wild animal from dung (DNA metabarcoding)
+
+Module folder:
+- [modules/05_metagenomics](modules/05_metagenomics/)
+
+Main entry file:
+- [modules/05_metagenomics/index.md](modules/05_metagenomics/index.md)
+
+### 6. Clinical Genomics
+
+Planned for a future module.
 
 ## Repository Structure
 
@@ -92,7 +127,7 @@ Learn_genomics/
 │   ├── 02_genomics_basics/
 │   ├── 03_WGS_variant_calling/
 │   ├── 04_population_genomics/
-│   └── 05_clinical_genomics/
+│   └── 05_metagenomics/
 ├── docs/
 └── testing/
 ```
@@ -112,7 +147,8 @@ Follow the modules in this order:
 2. Genomics Basics
 3. WGS Variant Calling
 4. Population Genomics
-5. Clinical Genomics
+5. Metagenomics
+6. Clinical Genomics (planned)
 
 ## Notes
 

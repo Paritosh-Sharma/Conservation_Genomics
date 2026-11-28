@@ -1,0 +1,19 @@
+# Environment 2 of 2 for the Metagenomics module:
+# assembly, read mapping, binning, gene annotation and resistance genes.
+#
+# Create it with:   conda env create -f scripts/environment_assembly.yml
+# Activate it with: conda activate meta_assembly
+name: meta_assembly
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.10
+  - megahit      # metagenome assembler
+  - quast        # assembly statistics (quast.py and metaquast.py)
+  - bowtie2      # map reads back to contigs
+  - samtools     # BAM handling
+  - metabat2     # binning (includes jgi_summarize_bam_contig_depths)
+  - seqkit       # FASTA statistics
+  - prokka       # gene annotation
+  - abricate     # antibiotic resistance gene screening

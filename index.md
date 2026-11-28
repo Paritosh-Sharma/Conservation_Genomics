@@ -60,9 +60,38 @@ This module covers:
 
 [Open the WGS Variant Calling module](modules/03_WGS_variant_calling/)
 
+### 4. Population Genomics
+
+Hands-on analysis of a multi-population, diploid VCF (a simulated blackbuck dataset).
+
+This module covers:
+- generating a reproducible example dataset
+- quality checks and variant filtering
+- PLINK format and LD pruning
+- PCA and ADMIXTURE
+- nucleotide diversity, heterozygosity and FST
+- inbreeding and runs of homozygosity
+- genetic distances and trees
+- biological interpretation
+
+[Open the Population Genomics module](modules/04_population_genomics/)
+
+### 5. Metagenomics
+
+Shotgun metagenomics of a mock gut community (healthy vs antibiotic-treated), simulated from 10 real bacterial genomes.
+
+This module covers:
+- read quality control
+- taxonomic profiling with Kraken2, Bracken and Krona
+- alpha and beta diversity
+- metagenome assembly and binning (MAGs)
+- functional annotation
+- antibiotic resistance genes
+- case study: diet of a wild animal from dung (DNA metabarcoding)
+
+[Open the Metagenomics module](modules/05_metagenomics/)
+
 ### Next Modules
 
-- Population Genomics
 - Clinical Genomics
 - RNA-seq and Transcriptomics
-- Metagenomics
