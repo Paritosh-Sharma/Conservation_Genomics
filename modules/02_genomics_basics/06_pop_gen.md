@@ -520,3 +520,8 @@ It connects:
 5. Why are SNPs useful in population genomics?
 
 ---
+
+# Try It Yourself
+
+Every concept on this page (diversity, FST, PCA, ADMIXTURE, inbreeding) is practised hands-on in the
+[Population Genomics module](../04_population_genomics/), using a simulated dataset of four blackbuck populations.

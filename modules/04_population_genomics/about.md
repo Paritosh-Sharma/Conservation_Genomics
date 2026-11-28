@@ -4,11 +4,11 @@ parent: Population Genomics
 nav_order: 1
 ---
 
-# Population Genomics Workshop
+# Why This Module Matters
 
-## Welcome to Population Genomics
+## From Variants to Biology
 
-In the previous module, we learned how to transform:
+In the WGS module, we learned how to transform:
 
 ```text
 Raw Sequencing Reads (FASTQ)
@@ -22,25 +22,15 @@ Variant Calling
 VCF File
 ```
 
-At the end of the WGS workshop, we generated:
+A VCF is a list of differences.
 
-```text
-ecoli_population.vcf
-```
+On its own it does not tell us anything about biology.
 
-This file contains:
-
-> genetic variation across multiple samples
-
-Now we ask the next important question:
+Now we ask:
 
 > What biological meaning can we extract from these variants?
 
-This is where:
-
-# Population Genomics
-
-begins.
+This is where **population genomics** begins.
 
 ---
 
@@ -50,36 +40,72 @@ Population genomics studies:
 
 > genetic variation across many individuals using genome-scale data
 
-Instead of studying:
-
-```text
-one gene
-```
-
-or
-
-```text
-a few markers
-```
-
-population genomics analyzes:
+Instead of one gene or a few markers, we analyze:
 
 ```text
 thousands to millions of variants
 ```
 
-across genomes.
-
-This helps us understand:
-
-- diversity
-- relatedness
-- ancestry
-- evolution
-- adaptation
-- clustering
-- population structure
+across many genomes at once.
 
 ---
 
 # Why Is Population Genomics Important?
+
+It answers questions that matter for real decisions:
+
+| Question | Analysis | Who uses the answer |
+|---|---|---|
+| Are these populations genetically distinct? | PCA, FST, ADMIXTURE | wildlife managers, taxonomists |
+| Is this population losing diversity? | heterozygosity, π | conservation biologists |
+| Is this population inbred? | F, runs of homozygosity | captive breeding programmes |
+| Do animals move between reserves? | ADMIXTURE, FST | corridor planning |
+| Which individuals are related? | distances, trees | breeding, forensics |
+
+The same methods are used in:
+
+- conservation genomics
+- livestock and crop breeding
+- human ancestry and medical genetics
+- epidemiology and microbial genomics
+
+---
+
+# The Story We Will Analyze
+
+We use a simulated dataset of four blackbuck populations:
+
+```text
+WST  Western grasslands   large, healthy
+NTH  Northern plains      medium, some gene flow with WST
+CST  Coastal sanctuary    small, isolated, recently crashed
+COR  Corridor             new population founded from WST + NTH
+```
+
+Imagine a forest department asks you:
+
+> Which population needs help, and what kind of help?
+
+By the end of this module you will be able to answer with data.
+
+Because the data are simulated, the true history is written in an answer key.
+You will compare your results with it in the final lesson.
+
+---
+
+# What Makes This Module Different
+
+In Module 03 we followed a pipeline step by step.
+
+In this module, every analysis ends with the same question:
+
+```text
+What does this result biologically mean?
+```
+
+Commands are the easy part.
+Interpretation is the skill.
+
+---
+
+[Start with Lesson 1: Introduction to Population Genomics](01_population_genomics_overview.md)

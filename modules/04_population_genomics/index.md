@@ -6,405 +6,161 @@ has_children: true
 
 # Population Genomics
 
-This module builds on the VCF generated in the WGS workflow and introduces the first core ideas used in population-level analysis.
+In the WGS module we learned how to **generate** variants.
+
+In this module we learn how to **interpret** variants across many individuals.
 
 [Why this module matters](about.md)
 
 ## Lessons
 
 1. [Introduction to Population Genomics](01_population_genomics_overview.md)
-2. [Understanding the Population VCF](02_understanding_population_vcf.md)
-3. [Basic Variant Filtering](03_basic_variant_filtering.md)
+2. [The Example Dataset: Simulated Blackbuck](02_example_dataset.md)
+3. [Understanding the Population VCF](03_understanding_population_vcf.md)
+4. [Quality Check Before Filtering](04_quality_check.md)
+5. [Variant Filtering](05_variant_filtering.md)
+6. [PLINK and LD Pruning](06_plink_and_ld_pruning.md)
+7. [Principal Component Analysis (PCA)](07_pca_analysis.md)
+8. [Ancestry with ADMIXTURE](08_admixture.md)
+9. [Genetic Diversity and FST](09_diversity_and_fst.md)
+10. [Inbreeding and Runs of Homozygosity](10_inbreeding_and_roh.md)
+11. [Genetic Distance and Trees](11_genetic_distance_tree.md)
+12. [Putting It All Together](12_interpreting_results.md)
 
-Population genomics studies:
-
-> genetic variation across many individuals using genome-scale data
-
-Instead of studying:
-
-```text
-one gene
-```
-
-or
-
-```text
-a few markers
-```
-
-population genomics analyzes:
-
-```text
-thousands to millions of variants
-```
-
-across genomes.
-
-This helps us understand:
-
-- diversity
-- relatedness
-- ancestry
-- evolution
-- adaptation
-- clustering
-- population structure
-
----
-
-# Why Is Population Genomics Important?
-
-Population genomics helps answer questions such as:
-
-### Are individuals genetically similar?
-
-### Do samples form distinct clusters?
-
-### Which samples are closely related?
-
-### How much genetic variation exists?
-
-### Are genomes highly similar or very different?
-
-These questions are important in:
-
-- conservation genomics
-- wildlife biology
-- evolutionary genetics
-- epidemiology
-- medical genomics
-- microbial genomics
-
----
-
-# From Module 03 → Module 04
-
-In the WGS module, we focused on:
-
-```text
-How do we generate variants?
-```
-
-Now we focus on:
-
-```text
-How do we interpret variants?
-```
-
-This is the transition from:
-
-```text
-Doing genomics
-        ↓
-Interpreting genomics
-```
+Complete script: [13_complete_popgen_pipeline.sh](13_complete_popgen_pipeline.sh)
 
 ---
 
 # Our Dataset
 
-We will continue using:
+The E. coli VCF from Module 03 has only **4 haploid isolates from one population**.
+That is too small for most population genomics methods:
+
+| Analysis | Needs | E. coli VCF |
+|---|---|---|
+| PCA | many individuals | 4 |
+| FST | two or more populations | 1 |
+| ADMIXTURE | several populations | 1 |
+| Heterozygosity, inbreeding | diploid genomes | haploid |
+
+So in this module we use a **simulated dataset of blackbuck** (*Antilope cervicapra*), an Indian antelope.
+
+| Code | Population | Samples | Story |
+|---|---|---|---|
+| WST | Western grasslands | 15 | large, healthy population |
+| NTH | Northern plains | 15 | medium population, some gene flow with WST |
+| CST | Coastal sanctuary | 15 | small, isolated, recently crashed in size |
+| COR | Corridor | 5 | recently formed by animals from WST and NTH |
+
+> The data are **simulated**. The populations and their history are invented for teaching.
+> They are not results for real blackbuck.
+
+Why simulate?
+
+✅ small and fast: runs on a laptop  
+✅ diploid, multiple populations  
+✅ the true history is known, so you can **check your answers**  
+✅ it contains realistic problems (bad SNPs, a bad sample) to find and fix
+
+---
+
+# The Workflow
 
 ```text
-E. coli whole genome sequencing data
+Simulate dataset (msprime)
+        ↓
+Raw VCF
+        ↓
+Quality check  →  Filtering
+        ↓
+PLINK format  →  LD pruning
+        ↓
+PCA · ADMIXTURE · Diversity · FST · ROH · Tree
+        ↓
+Biological interpretation
 ```
-
-Why?
-
-Because:
-
-✅ small genome  
-✅ fast analyses  
-✅ beginner-friendly  
-✅ multiple samples  
-✅ real sequencing data
-
-Most importantly:
-
-> we generated these variants ourselves.
-
-This makes the learning process much more meaningful.
-
----
-
-# What Will We Analyze?
-
-We will use:
-
-```text
-ecoli_population.vcf
-```
-
-to explore:
-
-### Variant Filtering
-
-How do we remove poor-quality variants?
-
----
-
-### Genetic Similarity
-
-Which samples are genetically similar?
-
----
-
-### Principal Component Analysis (PCA)
-
-Can samples cluster genetically?
-
----
-
-### Phylogenetic Relationships
-
-Can we reconstruct relationships between samples?
-
----
-
-### Genetic Diversity
-
-How much variation exists?
-
----
-
-### Basic Population Statistics
-
-Simple measures of genomic variation.
-
----
-
-# A Real Population Genomics Workflow
-
-In real genomics research:
-
-```text
-VCF File
-      ↓
-Quality Filtering
-      ↓
-Population Analyses
-      ↓
-Biological Interpretation
-```
-
-This is the workflow we will follow.
 
 ---
 
 # Tools We Will Use
 
-In this module, we will use:
-
 | Tool | Purpose |
 |---|---|
-| bcftools | Variant statistics |
-| vcftools | VCF filtering |
-| PLINK | Population analyses |
-| IQ-TREE | Phylogenetic analysis |
-| R | Visualization and PCA |
+| msprime | simulate the example dataset |
+| bcftools | VCF statistics and filtering |
+| vcftools | filtering, diversity, FST |
+| PLINK 1.9 | LD pruning, PCA, ROH, distances |
+| ADMIXTURE | ancestry proportions |
+| R (ggplot2, ape) | plots and trees |
 
-These are real tools used in genomics research labs.
-
----
-
-# Why Filtering Matters
-
-Not all variants are reliable.
-
-Some may arise from:
-
-- sequencing errors
-- poor alignment
-- low coverage
-- technical artifacts
-
-Good genomics begins with:
-
-```text
-high-quality variants
-```
-
-So we first learn:
-
-# Filtering
-
-before interpretation.
-
----
-
-# Why PCA Matters
-
-PCA (Principal Component Analysis) is one of the most widely used techniques in genomics.
-
-It helps us visualize:
-
-```text
-genetic similarity
-```
-
-between samples.
-
-Genetically similar samples often:
-
-```text
-cluster together
-```
-
-This becomes one of the first major visualizations students encounter in genomics.
-
----
-
-# Why Trees Matter
-
-Phylogenetic trees help us understand:
-
-> genetic relationships
-
-Questions like:
-
-```text
-Which samples are most closely related?
-```
-
-become easier to answer visually.
-
----
-
-# Learning Philosophy of This Module
-
-This workshop is designed to be:
-
-✅ beginner-friendly  
-✅ hands-on  
-✅ visually intuitive  
-✅ biologically meaningful
-
-We focus on:
-
-```text
-understanding concepts
-```
-
-not memorizing commands.
-
-At every step we will ask:
-
-```text
-What does this result biologically mean?
-```
+All of them are installed in one conda environment in [Lesson 2](02_example_dataset.md).
 
 ---
 
 # Folder Structure
 
-Expected project structure:
+Module files in this repository:
 
 ```text
 04_population_genomics/
-│
-├── README.md
-│
+├── index.md, about.md
 ├── 01_population_genomics_overview.md
-├── 02_understanding_population_vcf.md
-├── 03_basic_variant_filtering.md
-├── 04_vcftools_basics.md
-├── 05_plink_conversion.md
-├── 06_pca_analysis.md
-├── 07_phylogenetic_tree.md
-├── 08_genetic_diversity_basics.md
-├── 09_intro_to_population_statistics.md
-├── 10_complete_popgen_pipeline.sh
-│
-├── results/
-├── scripts/
-└── figures/
+├── 02_example_dataset.md
+├── 03_understanding_population_vcf.md
+├── 04_quality_check.md
+├── 05_variant_filtering.md
+├── 06_plink_and_ld_pruning.md
+├── 07_pca_analysis.md
+├── 08_admixture.md
+├── 09_diversity_and_fst.md
+├── 10_inbreeding_and_roh.md
+├── 11_genetic_distance_tree.md
+├── 12_interpreting_results.md
+├── 13_complete_popgen_pipeline.sh
+└── scripts/
+    ├── environment.yml
+    ├── simulate_blackbuck_popgen.py
+    ├── colours.R
+    ├── plot_qc.R
+    ├── plot_pca.R
+    ├── plot_admixture.R
+    ├── plot_diversity.R
+    ├── plot_roh.R
+    └── plot_tree.R
+```
+
+Your working folder, which you create in Lesson 2:
+
+```text
+blackbuck_popgen/
+├── data/        raw VCF, population map, answer key
+├── scripts/     copied from this module
+├── results/     everything we calculate
+└── figures/     every plot
 ```
 
 ---
 
 # What You Will Learn
 
-By the end of this module, you will know how to:
+By the end of this module you will be able to:
 
-- understand a multi-sample VCF
-- filter variants
-- calculate simple statistics
-- perform PCA
-- interpret clustering
-- generate phylogenetic trees
-- understand genetic diversity
-- think like a population genomicist
-
-Most importantly:
-
-> you will know how to interpret genomic variation.
-
----
-
-# A Quick Preview of What We Will Do
-
-We will transform:
-
-```text
-VCF File
-```
-
-into:
-
-```text
-Biological insights
-```
-
-For example:
-
-```text
-Samples
-↓
-Genetic clustering
-↓
-PCA plot
-```
-
-and
-
-```text
-Samples
-↓
-Genomic distance
-↓
-Phylogenetic tree
-```
-
-This is where genomics becomes biologically exciting.
+- read a multi-sample diploid VCF
+- check data quality and find bad SNPs and bad samples
+- filter variants with sensible thresholds
+- run PCA and ADMIXTURE and interpret them
+- measure genetic diversity, FST and inbreeding
+- build a tree of individuals
+- turn all of this into a conservation-style conclusion
 
 ---
 
 # Before We Begin
 
-Make sure you have:
+You should have:
 
-✅ completed Module 03  
-✅ generated:
+✅ completed Module 01 (Linux) and Module 03 (WGS variant calling)  
+✅ Miniconda installed (see [Tool Installations](../03_WGS_variant_calling/01_tool_installations.md))  
+✅ about 1 GB of free disk space
 
-```text
-ecoli_population.vcf
-```
-
-✅ working Conda environment
-
-If not, finish the WGS module first.
-
----
-
-
-In the WGS module, we learned:
-
-> How to generate genomic data.
-
-In this module, we will learn:
-
-> How to understand what the data actually means.
-
-Welcome to the world of:
-
-# Population Genomics
+Welcome to **Population Genomics**.

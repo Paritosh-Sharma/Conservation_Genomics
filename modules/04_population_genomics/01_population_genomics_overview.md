@@ -148,7 +148,7 @@ A population is:
 
 Examples:
 
-- tiger population
+- blackbuck population
 - river dolphin population
 - bacterial isolates
 
@@ -157,8 +157,11 @@ In our workshop:
 we are studying:
 
 ```text
-multiple E. coli isolates
+four populations of (simulated) blackbuck
 ```
+
+Blackbuck are diploid mammals, like us.
+Each animal carries two copies of every chromosome, one from each parent.
 
 ---
 
@@ -290,13 +293,13 @@ genetically.
 
 # Example Question
 
-Suppose:
+Suppose we have animals from four places:
 
 ```text
-sample1
-sample2
-sample3
-sample4
+WST01 ... WST15   Western grasslands
+NTH01 ... NTH15   Northern plains
+CST01 ... CST15   Coastal sanctuary
+COR01 ... COR05   Corridor
 ```
 
 We can ask:
@@ -489,13 +492,15 @@ using:
 
 # Quick Recap
 
-We generated:
+In Module 03 we generated a VCF for 4 E. coli isolates.
 
-```text
-ecoli_population.vcf
-```
+That was perfect for learning variant calling, but population genomics needs:
 
-Now we will use it to ask:
+- many individuals
+- more than one population
+- diploid genomes (for heterozygosity and inbreeding)
+
+So in the next lesson we create a larger, diploid, multi-population example dataset, and use it to ask:
 
 ```text
 How are samples genetically related?
@@ -509,19 +514,13 @@ This is the essence of:
 
 # What Happens Next?
 
-Before running analyses,
+Before running analyses, we need data.
 
-we must understand:
+Next we set up the software and generate:
 
-# What Is Inside a Multi-Sample VCF?
+# The Example Dataset
 
-We will inspect:
-
-```text
-ecoli_population.vcf
-```
-
-and understand how genomic variation is stored across individuals.
+a simulated VCF of 50 blackbuck from four populations.
 
 ---
 

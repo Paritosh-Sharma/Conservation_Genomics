@@ -1,0 +1,19 @@
+# Conda environment for the Population Genomics module
+# Create it with:   conda env create -f scripts/environment.yml
+# Activate it with: conda activate popgen_workshop
+name: popgen_workshop
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - numpy
+  - msprime        # simulates the example dataset
+  - bcftools       # VCF statistics and filtering
+  - htslib         # bgzip and tabix
+  - vcftools       # filtering, diversity, FST
+  - plink          # PLINK 1.9: LD pruning, PCA, ROH, distances
+  - admixture      # ancestry proportions
+  - r-base
+  - r-ggplot2      # plots
+  - r-ape          # neighbour-joining tree
