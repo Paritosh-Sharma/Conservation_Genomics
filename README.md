@@ -105,7 +105,7 @@ This module covers:
 - functional annotation with Prokka
 - antibiotic resistance genes with ABRicate
 - biological interpretation
-- case study: diet of a wild animal from dung (DNA metabarcoding)
+- case study: diet of a wild animal from dung (shotgun and metabarcoding)
 
 Module folder:
 - [modules/05_metagenomics](modules/05_metagenomics/)

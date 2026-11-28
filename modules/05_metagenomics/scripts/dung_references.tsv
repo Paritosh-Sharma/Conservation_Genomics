@@ -1,0 +1,26 @@
+short	accession	species	common_name	taxid	group	source	in_database
+Cdact	NC_034680.1	Cynodon dactylon	Bermuda grass (doob)	28909	plant	nuccore	yes
+Dannu	NC_042145.1	Dichanthium annulatum	Marvel grass	106888	plant	nuccore	yes
+Ccili	NC_041434.1	Cenchrus ciliaris	Buffel grass (anjan)	35872	plant	nuccore	no
+Camer	NC_024171.1	Cenchrus americanus	Pearl millet (bajra)	4543	plant	nuccore	yes
+Emino	NC_029412.1	Eragrostis minor	Little lovegrass	110886	plant	nuccore	yes
+Aadsc	NC_060728.1	Aristida adscensionis	Six-weeks threeawn	121766	plant	nuccore	yes
+Cbarb	NC_029893.1	Chloris barbata	Swollen fingergrass	167333	plant	nuccore	yes
+Dbipi	NC_063471.1	Desmostachya bipinnata	Halfa grass (kusha)	1245295	plant	nuccore	yes
+Avagi	NC_057275.1	Alysicarpus vaginalis	Alyce clover	858910	plant	nuccore	yes
+Njuli	NC_049132.1	Neltuma juliflora	Mesquite (formerly Prosopis juliflora)	3128859	plant	nuccore	yes
+Vnilo	NC_045514.1	Vachellia nilotica	Babul	138033	plant	nuccore	yes
+Znumm	PZ168344.1	Ziziphus nummularia	Jharber	498071	plant	nuccore	yes
+Taest	NC_002762.1	Triticum aestivum	Wheat	4565	plant	nuccore	yes
+Carie	NC_011163.1	Cicer arietinum	Chickpea	3827	plant	nuccore	yes
+Bjunc	NC_028272.1	Brassica juncea	Mustard	3707	plant	nuccore	yes
+Cproc	NC_041440.1	Calotropis procera	Aak (toxic milkweed)	141467	plant	nuccore	yes
+Stube	NC_008096.2	Solanum tuberosum	Potato	4113	contaminant	nuccore	yes
+Acerv	NC_012098.1	Antilope cervicapra	Blackbuck	59525	host	nuccore	yes
+Gbenn	NC_020703.1	Gazella bennettii	Chinkara	69300	host	nuccore	yes
+Btrag	NC_020614.1	Boselaphus tragocamelus	Nilgai	9917	host	nuccore	yes
+Chirc	NC_005044.2	Capra hircus	Goat	9925	host	nuccore	yes
+Fsucc	GCF_000146505.1	Fibrobacter succinogenes	cellulose-degrading bacterium	59374	microbe	genome	yes
+Xrumi	GCF_000025925.1	Xylanibacter ruminicola	hemicellulose-degrading bacterium	264731	microbe	genome	yes
+Rflav	GCF_000518765.1	Ruminococcus flavefaciens	cellulose-degrading bacterium	1336236	microbe	genome	yes
+Mrumi	GCF_000024185.1	Methanobrevibacter ruminantium	methane-producing archaeon	634498	microbe	genome	yes

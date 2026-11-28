@@ -78,7 +78,7 @@ git clone https://github.com/Paritosh-Sharma/Learn_genomics.git   # first time o
 git -C Learn_genomics pull                                         # if you already have it
 
 cp Learn_genomics/modules/05_metagenomics/scripts/* gut_metagenomics/scripts/
-cp Learn_genomics/modules/05_metagenomics/13_complete_metagenomics_pipeline.sh gut_metagenomics/scripts/
+cp Learn_genomics/modules/05_metagenomics/14_complete_metagenomics_pipeline.sh gut_metagenomics/scripts/
 cd gut_metagenomics
 ls scripts
 ```

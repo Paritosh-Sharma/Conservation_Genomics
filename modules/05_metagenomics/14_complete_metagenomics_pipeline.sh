@@ -7,10 +7,10 @@
 #          → assembly → binning → Prokka → resistance genes
 #
 # Usage (from inside the gut_metagenomics/ folder):
-#     bash scripts/13_complete_metagenomics_pipeline.sh
+#     bash scripts/14_complete_metagenomics_pipeline.sh
 #
 # Optional settings (environment variables):
-#     N_READS=400000 THREADS=2 bash scripts/13_complete_metagenomics_pipeline.sh
+#     N_READS=400000 THREADS=2 bash scripts/14_complete_metagenomics_pipeline.sh
 #
 # Requires the conda environments meta_taxonomy and meta_assembly
 # (scripts/environment_taxonomy.yml and scripts/environment_assembly.yml).

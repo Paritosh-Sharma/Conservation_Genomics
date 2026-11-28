@@ -25,9 +25,10 @@ Metagenomics sequences **all the DNA in a sample at once**: every bacterium, arc
 9. [Functional Annotation](09_functional_annotation.md)
 10. [Antibiotic Resistance Genes](10_antibiotic_resistance.md)
 11. [Putting It All Together](11_interpreting_results.md)
-12. [Case Study: Diet from Dung](12_case_study_dung_diet.md)
+12. [Case Study: Diet from Dung (shotgun)](12_case_study_dung_diet.md)
+13. [Case Study: Diet by Metabarcoding](13_case_study_diet_metabarcoding.md)
 
-Complete script: [13_complete_metagenomics_pipeline.sh](13_complete_metagenomics_pipeline.sh)
+Complete script: [14_complete_metagenomics_pipeline.sh](14_complete_metagenomics_pipeline.sh)
 
 ---
 
@@ -52,8 +53,10 @@ Why simulate?
 ✅ real genomes mean real genes, including real antibiotic resistance genes  
 ✅ one organism is hidden from the database, as happens in real studies
 
-The module ends with a **case study** on a different use of metagenomics:
-finding out what a wild animal eats from DNA in its dung ([Lesson 12](12_case_study_dung_diet.md)).
+The module ends with two **case studies** on a different use of metagenomics:
+finding out what a wild animal eats from DNA in its dung.
+[Lesson 12](12_case_study_dung_diet.md) does it by shotgun sequencing of a host-depleted dung lysate, with its own simulated dataset;
+[Lesson 13](13_case_study_diet_metabarcoding.md) describes the alternative, DNA metabarcoding.
 
 ---
 
@@ -122,11 +125,15 @@ Module files in this repository:
 ├── index.md, about.md
 ├── 01_metagenomics_overview.md ... 11_interpreting_results.md
 ├── 12_case_study_dung_diet.md
-├── 13_complete_metagenomics_pipeline.sh
+├── 13_case_study_diet_metabarcoding.md
+├── 14_complete_metagenomics_pipeline.sh
 └── scripts/
     ├── environment_taxonomy.yml
     ├── environment_assembly.yml
-    ├── environment_diet.yml        (case study only)
+    ├── environment_diet.yml        (Lesson 13 only)
+    ├── dung_references.tsv         (Lesson 12)
+    ├── make_dung_diet_dataset.py   (Lesson 12)
+    ├── diet_profile.R              (Lesson 12)
     ├── genomes.tsv
     ├── make_mock_community.py
     ├── summarise_bins.py

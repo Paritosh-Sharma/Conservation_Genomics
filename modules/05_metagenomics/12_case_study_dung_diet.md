@@ -4,372 +4,436 @@ parent: Metagenomics
 nav_order: 13
 ---
 
-# Case Study: What Does a Wild Animal Eat? Diet from Dung
+# Case Study: Diet from Dung by Shotgun Metagenomics
+
+> **Environments:** `meta_taxonomy` and `meta_assembly` (from Lesson 2). Each step says which one to use.
 
 ## The Question
 
-A wildlife biologist wants to know:
+A wildlife biologist asks:
 
-> What do blackbuck eat, and does their diet change between the wet and dry seasons?
+> What do blackbuck eat, and does their diet change between the wet and the dry season?
+> Do they feed on crops near farmland?
 
-Watching animals feed is slow, and it misses plants eaten at night or in dense cover.
-Studying stomach contents means killing animals, which is unacceptable for a protected species.
+Watching animals feed is slow and misses a lot. Killing animals to study their stomach contents is unacceptable.
 
-**Dung** is the answer. It is easy to collect, needs no contact with the animal, and contains small amounts of DNA from **everything the animal ate** in the previous day or two.
+**Dung** is the answer. It is easy to collect without touching the animal, and it contains DNA from everything the animal ate in the previous day or two, along with its gut microbes and some of its own cells.
 
-This lesson is a **case study**: it shows the complete pipeline you would use for a real project, with the commands for each step.
-There is no example dataset to download.
+In this case study we sequence the **whole dung lysate** (shotgun metagenomics) and get two results from the same reads:
+
+- the **diet**, from plant DNA
+- the **gut microbiome**, from microbial DNA
 
 ---
 
-# Shotgun or Metabarcoding?
-
-Dung contains DNA from three sources:
+# What Is in a Dung Lysate?
 
 ```text
 dung DNA
- ├── gut microbes        most of the DNA
- ├── the animal itself   host cells shed from the gut wall
- └── its food            usually a tiny fraction, and partly digested
+ ├── host (blackbuck)   nuclear + mitochondrial DNA from cells shed by the gut wall
+ ├── gut microbes       bacteria and archaea: usually most of the DNA
+ └── food plants        nuclear + chloroplast DNA, partly digested
 ```
 
-| Approach | What it sequences | Good for |
+If we sequence this as it is, many reads can be host DNA, wasting sequencing effort.
+
+## Host DNA Depletion in the Lab
+
+Our protocol **depletes host DNA** before sequencing, using a methylation-based kit (for example NEBNext Microbiome DNA Enrichment):
+
+- vertebrate nuclear DNA is heavily **CpG-methylated**, so it binds the kit's methyl-binding protein and is removed
+- bacterial DNA is not CpG-methylated, so it stays in the sample
+- **chloroplast and mitochondrial DNA** are largely unmethylated, so they stay as well
+
+So the sequenced sample contains:
+
+| Source | Expected share of reads | Why |
 |---|---|---|
-| **Shotgun metagenomics** (this module) | all DNA, at random | gut microbiome, microbial genes, resistance genes |
-| **DNA metabarcoding** (this case study) | one short **barcode** gene, amplified by PCR from the food group of interest | **diet**: which plants or prey were eaten |
+| microbes | most | not methylated; most of the DNA in dung |
+| plant **chloroplast** DNA | a few % | many copies per plant cell; not removed by depletion |
+| host **mitochondrial** DNA | a little | not methylated, so it survives host depletion |
+| host and plant nuclear DNA | very little | mostly removed by depletion |
 
-With shotgun sequencing, almost all reads would come from microbes and very few from food.
-Metabarcoding uses PCR to **enrich** the food DNA, so it is the standard method for diet studies.
-
-> The same dung sample can be used for both: shotgun sequencing for the gut microbiome, and metabarcoding for the diet.
-
-Metabarcoding is an **amplicon** method, like the 16S approach described in [Lesson 1](01_metagenomics_overview.md), but it targets plants or prey instead of bacteria.
+This is why the diet signal in our data comes from **chloroplast genomes**, and the leftover host signal from the **mitochondrial genome**.
 
 ---
 
-# The Complete Pipeline
+# The Pipeline
 
 ```text
-FIELD
-  1. Collect fresh dung, preserve it, record metadata, include field blanks
-        ↓
-LAB
-  2. Extract DNA (with extraction blanks)
-  3. Confirm which species left the dung (optional but recommended)
-  4. PCR with a diet barcode marker (with PCR blanks, replicates, mock samples)
-  5. Library preparation and Illumina sequencing
+FIELD + LAB
+  fresh dung → DNA extraction (+ extraction blank) → host DNA depletion → shotgun sequencing
         ↓
 BIOINFORMATICS
-  6. Demultiplex and remove primers                     cutadapt
-  7. Quality filtering, denoising, merging, chimeras    DADA2 → ASV table
-  8. Assign taxonomy against a reference library        VSEARCH / BLAST
-  9. Clean the data: remove contaminants and non-food   R
+  1. Read QC                                     fastp
+  2. Confirm the host species and remove host    Bowtie2 → mitogenomes of candidate species
+  3. Classify all remaining reads                Kraken2 (plastids + microbes database)
+  4. Re-estimate species abundance               Bracken
+  5. Split plants from microbes                  R
+  6. Remove contamination using the blank        R
+  7. Diet: FOO and RRA; compare seasons          R (vegan)
         ↓
-ANALYSIS
- 10. Diet composition: FOO and RRA                      R
- 11. Diet diversity and comparisons between groups      R (vegan)
- 12. Biological interpretation
+  Diet and microbiome from the same reads
 ```
 
-The steps are described below.
-
 ---
 
-# Step 1: Field Collection
+# The Example Dataset
 
-| Decision | Good practice |
-|---|---|
-| Which dung? | **fresh** samples (ideally less than 1 day old); DNA degrades quickly in sun and rain |
-| What part? | the **outer surface**, which is richest in diet and host DNA |
-| Preservation | 96% ethanol, silica gel beads, or a commercial buffer; keep cool and dark; freeze as soon as possible |
-| Contamination | new gloves and a sterile tool for each sample; never touch the dung with bare hands |
-| Metadata | GPS position, date, freshness, habitat, season |
-| Controls | a **field blank**: an open tube of preservative carried through the field and lab |
-| Sample size | 20 to 30 or more samples per group (season, site); diet varies a lot between individuals |
+The reads are **simulated** from real sequences downloaded from NCBI:
 
----
-
-# Step 2: DNA Extraction
-
-Use a kit designed for stool or soil, because these remove PCR inhibitors such as plant compounds and bile salts.
-
-Always include an **extraction blank**: a tube with no dung that goes through every step.
-
----
-
-# Step 3: Who Left the Dung?
-
-Blackbuck dung can look like chinkara or goat dung.
-A short PCR of a mitochondrial gene (for example cytochrome *b* or 12S) confirms the **depositor species**.
-
-This host DNA can also identify **individuals** (microsatellites or SNPs), linking this case study to [Population Genomics](../04_population_genomics/).
-
----
-
-# Step 4: Choose the Barcode Marker
-
-The marker depends on the diet:
-
-| Diet | Common marker | Notes |
+| Group | Sequences | Role |
 |---|---|---|
-| plants (herbivores) | chloroplast **trnL** (P6 loop, primers *g* and *h*) | very short (10–143 bp), so it works on degraded DNA; often identifies only to genus or family |
-| plants (more resolution) | **ITS2**, **rbcL** | longer; better species resolution, but more sensitive to degradation |
-| vertebrate prey (carnivores) | mitochondrial **12S** (for example 12S-V5, or MiFish for fish) | needs a **blocking primer** so that the predator's own DNA is not amplified |
-| insects and other invertebrates | mitochondrial **COI** | large reference databases |
+| 14 food plants + 2 non-food plants | complete **chloroplast genomes** | diet |
+| 4 ruminant gut microbes | complete **genomes** | microbiome |
+| blackbuck, chinkara, nilgai, goat | complete **mitochondrial genomes** | host check |
+| potato | chloroplast genome | a lab **contaminant** |
 
-For blackbuck, which are grazers, we choose **trnL (P6 loop)**:
+The samples:
 
-```text
-trnL-g   GGGCAATCCTGAGCCAA
-trnL-h   CCATTGAGTCTCTGCACCTATC
-```
+| Samples | Season | Site |
+|---|---|---|
+| W01–W06 | wet (monsoon) | remote grassland |
+| D01–D03 | dry | next to farmland |
+| D04–D06 | dry | remote grassland |
+| BLANK | — | extraction blank: no dung |
 
-> **Carnivore example:** for a leopard, you would use 12S-V5 with a **leopard-blocking primer**.
-> Otherwise most reads would come from the leopard itself, not from its prey.
+> The sequences are real. The diets and proportions are invented for teaching.
+> They are not results for real blackbuck.
 
----
+The food plants are common in Indian grasslands: grasses such as doob (*Cynodon dactylon*), marvel grass (*Dichanthium*) and kusha (*Desmostachya*); trees and shrubs such as babul (*Vachellia nilotica*), mesquite and jharber (*Ziziphus nummularia*); and the crops wheat, chickpea and mustard.
 
-# Step 5: PCR and Sequencing Design
-
-| Element | Why |
-|---|---|
-| **tagged primers** (a short unique sequence on each primer) | lets you pool many samples in one sequencing run |
-| **PCR replicates** (2 or 3 per sample) | rare food items appear by chance; keep only taxa seen in more than one replicate |
-| **PCR blank** | detects contamination in reagents |
-| **positive control or mock mix** | a known mix of plant DNA to check the whole pipeline |
-| Illumina MiSeq, paired-end | the short trnL amplicon is fully covered by both reads |
-
-Your sequencing provider usually returns one pair of FASTQ files per sample (already demultiplexed).
-If they return one big file, `cutadapt` can split it using the tags.
+**A twist:** one plant that blackbuck eat is **missing from the database**. Watch for strange results.
 
 ---
 
-# Bioinformatics Setup
-
-The tools are in a small conda environment in this module's `scripts/` folder:
+# Step 1: Set Up the Project
 
 ```bash
-conda env create -f scripts/environment_diet.yml
-conda activate meta_diet
+mkdir -p dung_diet
+cd dung_diet
+mkdir -p data/references db scripts figures
+mkdir -p results/{qc,clean,host,nohost,kraken,bracken,diet}
+
+cp ../Learn_genomics/modules/05_metagenomics/scripts/* scripts/
 ```
 
-Suggested folder layout:
-
-```text
-dung_diet/
-├── data/raw/          sample_R1.fastq.gz, sample_R2.fastq.gz
-├── data/metadata.tsv  sample, season, site, type (sample / blank / mock)
-├── reference/         trnL reference library (FASTA)
-└── results/
-```
+(Update the course repository first with `git -C ../Learn_genomics pull` if you cloned it earlier.)
 
 ---
 
-# Step 6: Remove Primers with cutadapt
+> **Environment:** `conda activate meta_taxonomy`
 
-trnL amplicons are **shorter than the reads**, so each read runs through the amplicon into the other primer.
-We remove both primers with a **linked adapter** (`...` joins the two primers):
+---
+
+# Step 2: Download the Reference Sequences
+
+The list of sequences is in `scripts/dung_references.tsv`:
 
 ```bash
-mkdir -p results/trimmed
-FWD=GGGCAATCCTGAGCCAA
-REV=CCATTGAGTCTCTGCACCTATC
-FWD_RC=TTGGCTCAGGATTGCCC          # reverse complement of FWD
-REV_RC=GATAGGTGCAGAGACTCAATGG     # reverse complement of REV
+column -t -s$'\t' scripts/dung_references.tsv | cut -c1-120
+```
 
-for r1 in data/raw/*_R1.fastq.gz
+**Microbial genomes** come from NCBI's genome database, so we use `datasets`:
+
+```bash
+awk -F'\t' '$7 == "genome" {print $2}' scripts/dung_references.tsv > data/microbe_accessions.txt
+
+datasets download genome accession \
+  --inputfile data/microbe_accessions.txt \
+  --include genome \
+  --filename data/microbes.zip
+
+python -m zipfile -e data/microbes.zip data/
+```
+
+**Chloroplast and mitochondrial genomes** are single GenBank records, so we download them with NCBI's E-utilities:
+
+```bash
+awk -F'\t' '$7 == "nuccore" {print $1, $2}' scripts/dung_references.tsv |
+while read short acc
 do
-  s=$(basename $r1 _R1.fastq.gz)
-  cutadapt \
-    -a "^${FWD}...${REV_RC}" \
-    -A "^${REV}...${FWD_RC}" \
-    --discard-untrimmed \
-    --minimum-length 8 \
-    -o results/trimmed/${s}_R1.fastq.gz \
-    -p results/trimmed/${s}_R2.fastq.gz \
-    $r1 data/raw/${s}_R2.fastq.gz > results/trimmed/${s}.cutadapt.log
+  echo "Downloading ${short} (${acc})"
+  curl -s "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=${acc}&rettype=fasta&retmode=text" \
+    > data/references/${short}.fna
+  sleep 1
+done
+
+grep -c ">" data/references/*.fna
+```
+
+Every file should contain exactly 1 sequence.
+`sleep 1` waits one second between downloads, which keeps NCBI's servers happy.
+
+---
+
+# Step 3: Build the Dataset and Simulate Reads
+
+```bash
+python scripts/make_dung_diet_dataset.py --seed 7
+```
+
+This writes:
+
+| File | Contents |
+|---|---|
+| `data/references/all_references.fna` | every sequence |
+| `data/references/host_mitogenomes.fna` | the 4 ungulate mitogenomes |
+| `db/dung_kraken_library.fna` | sequences for our Kraken2 database |
+| `data/abundance/` | the composition of every sample |
+| `data/metadata.tsv` | sample, season, site, type |
+| `data/reference_info.tsv` | species, common names, groups |
+| `data/truth_composition.tsv` | **the answer key**: do not open it yet |
+
+Simulate the reads. Each sample has 200,000 read pairs, and the blank only 2,000:
+
+```bash
+mkdir -p data/reads
+i=0
+tail -n +2 data/metadata.tsv | while IFS=$'\t' read s season site type n_reads
+do
+  i=$((i + 1))
+  echo "Simulating ${s}..."
+  iss generate \
+    --genomes data/abundance/${s}_genomes.fna \
+    --abundance_file data/abundance/${s}.txt \
+    --model novaseq --n_reads ${n_reads} --seed ${i} \
+    --cpus 4 --compress --output data/reads/${s}
+done
+```
+
+This takes about 1 minute per sample.
+The whole case study needs about 3 GB of disk space, including about 200 MB for the per-sample FASTA files in `data/abundance/`.
+
+---
+
+# Step 4: Read QC
+
+```bash
+SAMPLES=$(tail -n +2 data/metadata.tsv | cut -f1)
+
+for s in ${SAMPLES}
+do
+  fastp \
+    -i data/reads/${s}_R1.fastq.gz -I data/reads/${s}_R2.fastq.gz \
+    -o results/clean/${s}_R1.fastq.gz -O results/clean/${s}_R2.fastq.gz \
+    --detect_adapter_for_pe --cut_right --cut_right_mean_quality 20 \
+    --length_required 50 --thread 4 \
+    --html results/qc/${s}.fastp.html --json results/qc/${s}.fastp.json \
+    2> results/qc/${s}.fastp.log
+done
+```
+
+The options are explained in [Lesson 3](03_read_qc.md).
+
+---
+
+> **Switch environment:** `conda activate meta_assembly`
+
+---
+
+# Step 5: Who Left the Dung? And Remove the Host
+
+Blackbuck dung can look like the dung of chinkara, nilgai or goats that share the same grasslands.
+The leftover host DNA tells us which species it was.
+
+We map the reads to the mitogenomes of all 4 candidate species.
+In the same step, `--un-conc-gz` saves the read pairs that do **not** map: these are our host-free reads.
+
+```bash
+SAMPLES=$(tail -n +2 data/metadata.tsv | cut -f1)
+
+bowtie2-build data/references/host_mitogenomes.fna results/host/mito > /dev/null
+
+for s in ${SAMPLES}
+do
+  bowtie2 -x results/host/mito \
+    -1 results/clean/${s}_R1.fastq.gz -2 results/clean/${s}_R2.fastq.gz \
+    -p 4 \
+    --un-conc-gz results/nohost/${s}_R%.fastq.gz \
+    2> results/host/${s}.bowtie2.log \
+  | samtools sort -@ 2 -o results/host/${s}.bam
+  samtools index results/host/${s}.bam
+  samtools idxstats results/host/${s}.bam > results/host/${s}.idxstats
 done
 ```
 
 | Option | Meaning |
 |---|---|
-| `-a "^FWD...REV_RC"` | read 1 must start with the forward primer; also trim the reverse primer if it appears at the end |
-| `-A "^REV...FWD_RC"` | the same for read 2 |
-| `--discard-untrimmed` | drop reads without the primer: they are not our amplicon |
-| `--minimum-length 8` | trnL P6 can be very short |
+| `--un-conc-gz results/nohost/${s}_R%.fastq.gz` | write pairs that did not map; `%` becomes 1 and 2 |
+| `samtools idxstats` | count the reads mapped to each reference sequence |
 
----
-
-# Step 7: ASVs with DADA2
-
-**DADA2** corrects sequencing errors and returns **amplicon sequence variants (ASVs)**: exact sequences, each representing a real biological sequence.
-
-Save this as `scripts/dada2_trnL.R` and run it with `Rscript scripts/dada2_trnL.R`:
-
-```r
-library(dada2)
-
-r1 <- sort(list.files("results/trimmed", "_R1.fastq.gz", full.names = TRUE))
-r2 <- sort(list.files("results/trimmed", "_R2.fastq.gz", full.names = TRUE))
-samples <- sub("_R1.fastq.gz", "", basename(r1))
-
-dir.create("results/filtered", showWarnings = FALSE)
-f1 <- file.path("results/filtered", basename(r1))
-f2 <- file.path("results/filtered", basename(r2))
-
-# 1. Quality filtering. No truncLen: trnL amplicons differ in length.
-out <- filterAndTrim(r1, f1, r2, f2, maxEE = c(2, 2), truncQ = 2,
-                     minLen = 8, maxN = 0, rm.phix = TRUE, multithread = TRUE)
-
-# 2. Learn the error model, then denoise each sample
-err1 <- learnErrors(f1, multithread = TRUE)
-err2 <- learnErrors(f2, multithread = TRUE)
-d1 <- dada(f1, err = err1, multithread = TRUE)
-d2 <- dada(f2, err = err2, multithread = TRUE)
-
-# 3. Merge read pairs into full amplicons
-merged <- mergePairs(d1, f1, d2, f2, minOverlap = 8)
-
-# 4. ASV table, then remove chimeras (PCR artefacts)
-seqtab <- makeSequenceTable(merged)
-seqtab <- removeBimeraDenovo(seqtab, method = "consensus", multithread = TRUE)
-rownames(seqtab) <- samples
-
-# 5. Save the ASV table and the ASV sequences
-asv_ids <- paste0("ASV", seq_len(ncol(seqtab)))
-writeLines(paste0(">", asv_ids, "\n", colnames(seqtab)), "results/asvs.fasta")
-colnames(seqtab) <- asv_ids
-write.table(t(seqtab), "results/asv_table.tsv", sep = "\t", quote = FALSE)
-
-# 6. Track how many reads survived each step
-track <- cbind(out, merged = rowSums(seqtab))
-print(track)
-```
-
-> Always check the `track` table. If most reads are lost at one step, adjust that step.
-
----
-
-# Step 8: Assign Taxonomy
-
-An ASV is just a sequence. To know which plant it is, we compare it with a **reference library** of trnL sequences.
-
-| Reference option | Notes |
-|---|---|
-| a **local reference library**: sequence plants collected in the study area | the most reliable; also catches local species missing from public databases |
-| sequences extracted from **GenBank/EMBL** for the marker | large, but has errors and gaps; tools such as CRABS or ecoPCR (OBITools) help build it |
-| both combined | the best practice |
-
-Global alignment with **VSEARCH**:
+How many reads mapped to each species?
 
 ```bash
-vsearch \
-  --usearch_global results/asvs.fasta \
-  --db reference/trnL_reference.fasta \
-  --id 0.95 \
-  --maxaccepts 10 \
-  --blast6out results/asv_taxonomy_hits.tsv \
-  --threads 4
+for s in ${SAMPLES}
+do
+  echo -n "${s}:  "
+  awk '$3 > 0 {printf "%s=%d  ", $1, $3}' results/host/${s}.idxstats
+  echo
+done
 ```
 
-| Option | Meaning |
-|---|---|
-| `--usearch_global` | align each ASV along its full length to the reference |
-| `--id 0.95` | report matches of at least 95% identity |
-| `--maxaccepts 10` | keep up to 10 hits, so we can see whether several species match equally well |
+`idxstats` columns are: sequence name, length, mapped reads, unmapped reads.
 
-**Assign each ASV carefully:**
+> **Question:** Which species do the host reads come from? Is it the same in every sample?
+> What would it mean if one sample matched chinkara instead?
 
-- if all the best hits are one species → species
-- if the best hits are several species of the same genus → genus only
-- if identity is below about 98% → likely a relative that is missing from the reference
-
-> trnL P6 is short, so many grasses can only be identified to **genus or family**. Report what the data support.
-
-Instead of a local file, you can also BLAST ASVs against GenBank: online at NCBI, or with `blastn -remote` for a few hundred sequences.
+> **In a real project:** map to the host's **full genome** as well as its mitogenome, because some nuclear host DNA always survives depletion.
 
 ---
 
-# Step 9: Clean the Data
-
-This step decides whether your results can be trusted.
-
-| Problem | Action |
-|---|---|
-| ASVs found in **blanks** | remove them, or subtract the blank's read count from every sample (the `decontam` R package does this statistically) |
-| taxa seen in only **one PCR replicate** | remove: likely contamination or chance |
-| samples with very few reads (for example < 1,000) | remove: unreliable |
-| very rare ASVs in a sample (for example < 1% of its reads) | set to zero: may be cross-contamination between samples |
-| **non-food** sequences | remove: human DNA, the host itself, crops from the lab, algae |
-| unidentified ASVs | keep them, as "unidentified", and report how many reads they had |
+> **Switch environment:** `conda activate meta_taxonomy`
 
 ---
 
-# Step 10: Describe the Diet
+# Step 6: Build a Diet + Microbiome Kraken2 Database
 
-Two standard measures:
+Our database contains the chloroplast genomes, the microbes, the mitogenomes and the potato contaminant.
+
+If you completed the main module, reuse its taxonomy download to save time:
+
+```bash
+mkdir -p db/dung_kraken
+cp -r ../gut_metagenomics/db/mock_kraken/taxonomy db/dung_kraken/ \
+  || kraken2-build --download-taxonomy --skip-maps --db db/dung_kraken
+```
+
+`||` means: if the copy fails (for example the folder does not exist), download the taxonomy instead.
+
+```bash
+kraken2-build --add-to-library db/dung_kraken_library.fna --db db/dung_kraken --no-masking
+kraken2-build --build --db db/dung_kraken --threads 4
+bracken-build -d db/dung_kraken -t 4 -k 35 -l 150
+```
+
+> **For real data**, Kraken2 can download all plastid genomes in NCBI RefSeq:
+> `kraken2-build --download-library plastid --db <db>` (and `--download-library bacteria`, `archaea`, `mitochondrion`).
+> Many local plants are still missing from public databases. Diet studies therefore often add plastomes sequenced from **voucher plants collected in the study area** (genome skimming).
+
+---
+
+# Step 7: Classify the Host-Free Reads
+
+```bash
+SAMPLES=$(tail -n +2 data/metadata.tsv | cut -f1)
+
+for s in ${SAMPLES}
+do
+  kraken2 --db db/dung_kraken --threads 4 --paired --gzip-compressed \
+    --report results/kraken/${s}.kreport --output results/kraken/${s}.kraken \
+    results/nohost/${s}_R1.fastq.gz results/nohost/${s}_R2.fastq.gz \
+    2> results/kraken/${s}.log
+
+  bracken -d db/dung_kraken -i results/kraken/${s}.kreport \
+    -o results/bracken/${s}.bracken -w results/bracken/${s}.breport \
+    -r 150 -l S -t 10
+done
+```
+
+Look at the plant part of one report. Viridiplantae is the green plants:
+
+```bash
+grep -A40 "Viridiplantae" results/kraken/W01.kreport | awk -F'\t' '$4 == "S" || $4 == "G" || $4 == "K"' | head -30
+```
+
+---
+
+# Step 8: Diet Analysis
+
+```bash
+Rscript scripts/diet_profile.R
+```
+
+The script:
+
+1. measures how much of each lysate is plants, bacteria, archaea and mammals
+2. extracts the **plant** species from the Bracken tables
+3. **subtracts** the reads found in the extraction blank from every sample, and drops plants below 1% of a sample's plant reads
+4. calculates **FOO** and **RRA** per season, at species and genus level
+5. compares seasons with Bray–Curtis distances, PCoA and PERMANOVA
+6. compares the estimates with the truth
+
+Outputs:
+
+```text
+results/diet/lysate_composition.tsv     figures/dung_lysate_composition.png
+results/diet/diet_species_percent.tsv   figures/dung_diet_barplot.png
+results/diet/foo_rra_species.tsv        figures/dung_diet_pcoa.png
+results/diet/foo_rra_genus.tsv          figures/dung_diet_vs_truth.png
+```
 
 | Measure | Formula | Answers |
 |---|---|---|
-| **FOO**: frequency of occurrence | % of samples in which a food taxon is present | How many animals ate it? |
-| **RRA**: relative read abundance | mean, across samples, of each taxon's share of the reads | How much of the diet is it, roughly? |
-
-```r
-# Food taxa x samples: ASV read counts after cleaning (Step 9), summed per taxon
-asv <- read.delim("results/asv_table_clean_by_taxon.tsv", row.names = 1)
-prop <- sweep(asv, 2, colSums(asv), "/")         # share of reads per sample
-
-FOO <- 100 * rowMeans(prop > 0.01)               # present if > 1% of the sample's reads
-RRA <- 100 * rowMeans(prop)
-
-diet <- data.frame(taxon = rownames(asv), FOO = round(FOO, 1), RRA = round(RRA, 1))
-diet[order(-diet$RRA), ]
-```
-
-**FOO and RRA can disagree.** A plant eaten by every animal in small amounts has a high FOO but a low RRA.
-Report both.
-
-> **Reads are not biomass.** Plants differ in how many chloroplasts they have, how fast they are digested, and how well the primers amplify them.
-> RRA is a rough guide to proportions, not an exact measurement.
-> This is Key Idea 2 of this module again: reads are not cells, and reads are not grams of food.
+| **FOO**: frequency of occurrence | % of samples in which a plant makes up at least 1% of plant reads | How many animals ate it? |
+| **RRA**: relative read abundance | mean share of plant reads | Roughly how much of the diet is it? |
 
 ---
 
-# Step 11: Compare Groups
+# Interpreting the Results
 
-The same tools as [Lesson 6](06_diversity.md) work for diet:
+### 1. Lysate composition
 
-| Question | Method |
-|---|---|
-| How varied is each animal's diet? | richness or Shannon index of food taxa per sample |
-| Does the diet differ between wet and dry seasons? | Bray–Curtis (on proportions) or Jaccard (on presence/absence), PCoA, PERMANOVA |
-| Which plants drive the difference? | compare FOO and RRA per season; indicator species analysis |
-| How broad is the diet of the species? | Levins' niche breadth |
+Open `figures/dung_lysate_composition.png`.
 
-```r
-library(vegan)
-meta <- read.delim("data/metadata.tsv", row.names = 1)
-meta <- meta[colnames(prop), , drop = FALSE]
-d <- vegdist(t(prop), method = "bray")
-adonis2(d ~ season, data = meta, permutations = 999)
+> **Question:** What percentage of reads are plant? Why is it so small?
+
+Only a few percent of reads come from plants. Most are microbes.
+That is why diet studies by shotgun sequencing need deep sequencing, and why host depletion matters: every host read removed is a read gained for diet and microbes.
+
+### 2. The blank
+
+The blank contains **potato** chloroplast DNA, plus traces of a grass and a gut bacterium.
+
+- potato stands for a typical **lab contaminant**: DNA from food and plants handled in or near the lab easily gets into samples and reagents
+- the grass and the bacterium are **cross-contamination** from real samples
+
+Subtracting the blank removes potato from every sample. Without a blank, you might report that blackbuck eat potatoes!
+
+### 3. Seasonal diet
+
+Open `figures/dung_diet_barplot.png` and the FOO/RRA tables.
+
+- **Wet season:** the diet is dominated by fresh grasses (doob, marvel grass, lovegrass)
+- **Dry season:** more trees and shrubs (babul, mesquite, jharber), whose leaves and pods remain when the grasses dry out
+- **Dry season, next to farmland:** **wheat, chickpea and mustard** appear: evidence of **crop feeding**, a source of conflict with farmers
+
+`figures/dung_diet_pcoa.png` and the PERMANOVA test whether wet- and dry-season diets differ.
+With 6 samples per season, a p-value of 0.01 or lower is possible here, unlike the 3 vs 3 design in Lesson 6.
+
+### 4. The mystery crop
+
+You will probably see **pearl millet** (*Cenchrus americanus*) in almost every sample, including remote wet-season samples far from any farm.
+
+> **Question:** Is it believable that blackbuck in a remote grassland eat pearl millet? What else could explain this?
+
+Check the truth comparison (`figures/dung_diet_vs_truth.png`) and the answer key:
+
+```bash
+grep -w "W01" data/truth_composition.tsv | column -t
 ```
 
----
+The blackbuck actually ate **buffel grass** (*Cenchrus ciliaris*), a wild grass.
+Buffel grass is **not in our database**, so its reads were assigned to its closest relative in the database: pearl millet, from the same genus.
 
-# Step 12: Interpretation
+This is one of the most common errors in diet studies:
 
-An example conclusion:
+> If the real food is missing from the database, its reads go to the **closest relative** in the database.
+> Always ask whether a result is ecologically plausible, and report at **genus** level when the reference database is incomplete.
 
-> In the wet season, blackbuck diet was dominated by grasses (Poaceae), which were present in almost every sample.
-> In the dry season, the diet broadened to include more legumes (Fabaceae) and shrubs, and crop plants appeared in samples collected near farmland.
-> This suggests that dry-season food shortage pushes blackbuck towards crops, a likely source of conflict with farmers.
+Look at the genus table (`foo_rra_genus.tsv`): at genus level, *Cenchrus* is correct.
 
-Diet results guide:
+### 5. The plant that was not eaten
 
-- **habitat management:** protect key food plants
-- **human–wildlife conflict:** detect crop raiding
-- **competition:** compare diets of wild herbivores and livestock
-- **carnivore ecology:** what prey a predator depends on
+*Calotropis procera* (aak) is in the database but never appears in the diet.
+It is toxic, and our simulated blackbuck avoid it.
+A plant in the database that never shows up is a useful check that the classifier is not simply assigning reads at random.
+
+### 6. The microbiome, for free
+
+The same reads also describe the gut microbiome: cellulose-degrading bacteria (*Fibrobacter*, *Ruminococcus*), *Xylanibacter* and the methane-producing archaeon *Methanobrevibacter*.
+Open `results/bracken/W01.bracken` to see them.
+You could now apply Lessons 5–6 to ask whether the microbiome also changes with season.
 
 ---
 
@@ -377,35 +441,36 @@ Diet results guide:
 
 | Caveat | Why it matters |
 |---|---|
-| digestion | soft foods are digested faster and are under-detected |
-| marker choice | every primer pair misses some taxa |
-| reference gaps | unknown sequences cannot be named |
-| secondary consumption | a carnivore's dung contains its prey's food too |
-| contamination | without blanks you cannot prove a result is real |
-| reads ≠ biomass | proportions are approximate |
+| **reads ≠ biomass** | leaves are rich in chloroplasts, while seeds, pods and roots have few. Pods of babul and mesquite are **underestimated** |
+| digestion | soft plants are digested faster and leave less DNA |
+| reference gaps | missing plants are assigned to relatives (the pearl millet problem) |
+| identical plastomes | very closely related species may not be separable |
+| host depletion bias | depletion also removes some plant nuclear DNA, so we rely on chloroplasts |
+| contamination | without blanks, contaminants look like food |
+| sequencing depth | plants eaten in small amounts may have too few reads to detect |
 
 ---
 
-# Summary: Shotgun vs. Diet Metabarcoding
+# Shotgun vs. Metabarcoding for Diet
 
-| Step | Shotgun (Lessons 3–11) | Diet metabarcoding (this case study) |
+There is a second way to study diet from dung: **DNA metabarcoding**, which amplifies a single barcode gene such as trnL by PCR.
+It is described in [Lesson 13](13_case_study_diet_metabarcoding.md).
+
+| | Shotgun (this lesson) | Metabarcoding (Lesson 13) |
 |---|---|---|
-| target | all DNA | one barcode gene from the food group |
-| lab | DNA → library | DNA → PCR with tagged primers → library |
-| controls | extraction blank | field, extraction and PCR blanks; PCR replicates; mock mix |
-| read cleaning | fastp | cutadapt (primers) |
-| core unit | reads, contigs, MAGs | ASVs (DADA2) |
-| identification | Kraken2 database | marker reference library (VSEARCH / BLAST) |
-| abundance | Bracken | FOO and RRA |
-| diversity | vegan | vegan |
+| plant reads | a few % | almost all |
+| PCR bias | none | yes |
+| resolution | often species (whole plastomes) | often genus or family |
+| microbiome too | yes | no |
+| cost per sample | higher | lower |
 
 ---
 
 # Practice Questions
 
-1. Why is metabarcoding better than shotgun sequencing for studying diet from dung?
-2. Why do we need a blocking primer when studying a carnivore's diet?
-3. A plant has FOO = 90% and RRA = 5%. What does this mean?
-4. Why should every diet study include blanks and PCR replicates?
-5. Your best trnL match for an ASV is 96% identical to a known grass. How would you report it?
-6. Design a study: what markers would you use to study the diet of an omnivore such as a sloth bear?
+1. Why do chloroplast and mitochondrial DNA survive methylation-based host depletion?
+2. How did we confirm that the dung came from blackbuck and not chinkara?
+3. Why did pearl millet appear in remote grassland samples? How would you fix this in a real study?
+4. Why would mesquite pods be underestimated by read counts?
+5. Potato was found in the blank. What would have happened without a blank?
+6. Name two results you can get from the same shotgun data that metabarcoding of trnL could not give you.

@@ -87,7 +87,7 @@ This module covers:
 - metagenome assembly and binning (MAGs)
 - functional annotation
 - antibiotic resistance genes
-- case study: diet of a wild animal from dung (DNA metabarcoding)
+- case study: diet of a wild animal from dung (shotgun and metabarcoding)
 
 [Open the Metagenomics module](modules/05_metagenomics/)
 

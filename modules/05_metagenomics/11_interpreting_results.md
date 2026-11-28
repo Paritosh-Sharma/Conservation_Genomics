@@ -132,10 +132,10 @@ Open `scripts/make_mock_community.py` and change `GROUP_PROFILES` or `NOISE_SD`.
 Then rerun everything:
 
 ```bash
-bash scripts/13_complete_metagenomics_pipeline.sh
+bash scripts/14_complete_metagenomics_pipeline.sh
 ```
 
-The script is [13_complete_metagenomics_pipeline.sh](13_complete_metagenomics_pipeline.sh). It overwrites `results/`, so rename that folder first if you want to keep a run.
+The script is [14_complete_metagenomics_pipeline.sh](14_complete_metagenomics_pipeline.sh). It overwrites `results/`, so rename that folder first if you want to keep a run.
 
 **Predict the result before you run it.** Then check.
 
@@ -154,8 +154,9 @@ The script is [13_complete_metagenomics_pipeline.sh](13_complete_metagenomics_pi
 
 This module used shotgun sequencing to study a gut **microbiome**.
 
-The final lesson is a case study of another common use of environmental DNA in wildlife biology:
+The last two lessons are case studies of another common use of environmental DNA in wildlife biology:
 
 # [Diet from Dung](12_case_study_dung_diet.md)
 
-How to find out what a wild animal eats from DNA in its dung, and how that pipeline differs from the one you just ran.
+How to find out what a wild animal eats, and which microbes it carries, from shotgun sequencing of its dung, followed by
+the alternative method, [DNA metabarcoding](13_case_study_diet_metabarcoding.md).
