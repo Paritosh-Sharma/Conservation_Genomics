@@ -4,10 +4,10 @@ nav_order: 1
 nav_exclude: true
 ---
 
-# Learn Genomics
+# Conservation Genomics
 ![Repository overview](assets/images/repo-overview.png)
 
-This repository is a beginner-friendly learning resource for students, lab members, and researchers who want to build practical skills in genomics and bioinformatics.
+This repository is a beginner-friendly learning resource for students, lab members, and researchers who want to build practical skills in genomics and bioinformatics, with examples drawn from wildlife and conservation research.
 
 It is organized as a step-by-step course, starting with Linux basics and moving toward real genomics analysis workflows.
 
@@ -120,7 +120,7 @@ Planned for a future module.
 ## Repository Structure
 
 ```text
-Learn_genomics/
+Conservation_genomics/
 ├── README.md
 ├── modules/
 │   ├── 01_linux_basics/

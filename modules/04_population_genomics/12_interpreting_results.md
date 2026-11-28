@@ -137,7 +137,7 @@ Open `scripts/simulate_blackbuck_popgen.py` and edit `build_demography()`. Try:
 Rerun the whole analysis with the [pipeline script](13_complete_popgen_pipeline.sh). Copy it into your project once, then run it from the `blackbuck_popgen/` folder:
 
 ```bash
-cp ../Learn_genomics/modules/04_population_genomics/13_complete_popgen_pipeline.sh scripts/
+cp ../Conservation_genomics/modules/04_population_genomics/13_complete_popgen_pipeline.sh scripts/
 bash scripts/13_complete_popgen_pipeline.sh        # seed 42
 bash scripts/13_complete_popgen_pipeline.sh 7      # a different seed
 ```

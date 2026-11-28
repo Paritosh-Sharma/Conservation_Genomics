@@ -132,8 +132,8 @@ The scripts live in this course repository.
 
 ```bash
 cd ..
-git clone https://github.com/Paritosh-Sharma/Learn_genomics.git
-cp Learn_genomics/modules/04_population_genomics/scripts/* blackbuck_popgen/scripts/
+git clone https://github.com/Paritosh-Sharma/Conservation_genomics.git
+cp Conservation_genomics/modules/04_population_genomics/scripts/* blackbuck_popgen/scripts/
 cd blackbuck_popgen
 ls scripts
 ```

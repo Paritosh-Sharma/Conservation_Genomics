@@ -1,5 +1,5 @@
 remote_theme: just-the-docs/just-the-docs
-title: Learn Genomics
-description: A beginner-friendly genomics and bioinformatics course
+title: Conservation Genomics
+description: A beginner-friendly genomics and bioinformatics course for conservation research
 plugins:
   - jekyll-remote-theme

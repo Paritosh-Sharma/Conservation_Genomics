@@ -115,10 +115,10 @@ cd dung_diet
 mkdir -p data/references db scripts figures
 mkdir -p results/{qc,clean,host,nohost,kraken,bracken,diet}
 
-cp ../Learn_genomics/modules/05_metagenomics/scripts/* scripts/
+cp ../Conservation_genomics/modules/05_metagenomics/scripts/* scripts/
 ```
 
-(Update the course repository first with `git -C ../Learn_genomics pull` if you cloned it earlier.)
+(Update the course repository first with `git -C ../Conservation_genomics pull` if you cloned it earlier.)
 
 ---
 

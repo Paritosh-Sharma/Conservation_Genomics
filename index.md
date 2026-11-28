@@ -3,11 +3,11 @@ title: Home
 nav_order: 1
 ---
 
-# Learn Genomics
+# Conservation Genomics
 
 ![Repository overview](assets/images/repo-overview.png)
 
-This site is a beginner-friendly learning resource for students, lab members, and researchers who want to build practical skills in genomics and bioinformatics.
+This site is a beginner-friendly learning resource for students, lab members, and researchers who want to build practical skills in genomics and bioinformatics, with examples drawn from wildlife and conservation research.
 
 It is organized as a step-by-step course, starting with Linux basics and moving toward real genomics analysis workflows.
 

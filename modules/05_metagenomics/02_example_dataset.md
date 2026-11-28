@@ -74,11 +74,11 @@ If you already cloned the course repository for an earlier module, update it ins
 
 ```bash
 cd ..
-git clone https://github.com/Paritosh-Sharma/Learn_genomics.git   # first time only
-git -C Learn_genomics pull                                         # if you already have it
+git clone https://github.com/Paritosh-Sharma/Conservation_genomics.git   # first time only
+git -C Conservation_genomics pull                                         # if you already have it
 
-cp Learn_genomics/modules/05_metagenomics/scripts/* gut_metagenomics/scripts/
-cp Learn_genomics/modules/05_metagenomics/14_complete_metagenomics_pipeline.sh gut_metagenomics/scripts/
+cp Conservation_genomics/modules/05_metagenomics/scripts/* gut_metagenomics/scripts/
+cp Conservation_genomics/modules/05_metagenomics/14_complete_metagenomics_pipeline.sh gut_metagenomics/scripts/
 cd gut_metagenomics
 ls scripts
 ```
