@@ -60,6 +60,8 @@ This is a common situation in conservation, and a good setting for population ge
                  │ small        │   dozen animals
                  └──────────────┘
 ```
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/52f923ce-7249-4086-8545-3a64bc2dcaeb" />
+
 
 | Code | Population | Animals sampled |
 |---|---|---|
